@@ -1,7 +1,6 @@
 import { DATE_RE, itemKey, listWork, officialLink, priceLine } from "./logic.js";
 
 const STATUS = { live: "进行中", upcoming: "即将开始", ended: "刚结束" };
-const DIGEST = "https://dennismao-cyber.github.io/antique-check/porcelain/";
 
 const app = document.getElementById("app");
 const state = {
@@ -143,8 +142,10 @@ function render() {
   app.innerHTML =
     `<div class="date-line"><label for="day">日期</label><select id="day" data-day>${options}</select></div>` +
     `<p class="summary"><span class="num">${missing.length}</span> 件拍品缺图，<span class="num">${low.length}</span> 场还没有封面</p>` +
+    `<p class="pdf-row"><button type="button" class="pdf-btn" data-action="pdf">生成 PDF</button></p>` +
+    `<p class="status" data-pdf-status hidden></p>` +
     doneHtml + missingHtml + lowHtml +
-    `<footer class="foot"><p class="fine">传上去会直接提交到仓库的 main。GitHub Pages 通常一两分钟后，日报里才能看到。</p><p class="foot-links"><a href="${DIGEST}">看当天日报</a></p></footer>`;
+    `<footer class="foot"><p class="fine">传上去会直接提交到仓库的 main。生成的 PDF 只在这里下载，用来发邮件，不放到公开网页上。</p></footer>`;
   window.scrollTo(0, y);
 }
 
@@ -263,6 +264,51 @@ function showStatus(cardEl, text, bad) {
   }
   status.className = bad ? "status is-bad" : "status";
   status.textContent = text;
+}
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-action=pdf]");
+  if (button) downloadPdf(button);
+});
+
+async function downloadPdf(button) {
+  const status = document.querySelector("[data-pdf-status]");
+  if (!state.date) return;
+  button.disabled = true;
+  if (status) {
+    status.hidden = false;
+    status.textContent = "正在生成 PDF…";
+    status.className = "status";
+  }
+  try {
+    const response = await fetch("/api/pdf?date=" + encodeURIComponent(state.date));
+    if (response.status === 401) {
+      location.assign("/");
+      return;
+    }
+    if (!response.ok) {
+      let message = "PDF 没生成";
+      try { message = (await response.json()).error || message; } catch { /* keep */ }
+      throw new Error(message);
+    }
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "porcelain-" + state.date + ".pdf";
+    link.click();
+    if (status) {
+      status.textContent = "PDF 已下载，可以当邮件附件发出去。";
+      status.className = "status is-ok";
+    }
+  } catch (error) {
+    if (status) {
+      status.hidden = false;
+      status.textContent = error.message || "PDF 没生成";
+      status.className = "status is-bad";
+    }
+  } finally {
+    button.disabled = false;
+  }
 }
 
 app.addEventListener("change", (event) => {

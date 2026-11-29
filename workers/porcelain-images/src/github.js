@@ -1,4 +1,4 @@
-import { DigestError, assertWritable } from "./digest.js";
+import { DigestError, assertReadable, assertWritable } from "./digest.js";
 
 export class GitHubError extends Error {
   constructor(message, status, code = "") {
@@ -100,7 +100,7 @@ export function createGitHub(fetchImpl = fetch) {
     },
 
     async getText(env, path, ref) {
-      assertWritable(path);
+      assertReadable(path);
       const response = await request(env, `/contents/${encodePath(path)}?ref=${encodeURIComponent(ref)}`);
       if (response.status === 404) throw new GitHubError("这一天的日报不在仓库里", 404);
       if (!response.ok) throw new GitHubError("读不到当天 JSON", 502);
@@ -109,6 +109,16 @@ export function createGitHub(fetchImpl = fetch) {
         throw new GitHubError("当天 JSON 读不了", 502);
       }
       return new TextDecoder().decode(base64ToBytes(body.content));
+    },
+
+    async getBytes(env, path, ref) {
+      assertReadable(path);
+      const response = await request(env, `/contents/${encodePath(path)}?ref=${encodeURIComponent(ref)}`);
+      if (response.status === 404) return null;
+      if (!response.ok) return null;
+      const body = await response.json();
+      if (!body || body.encoding !== "base64" || typeof body.content !== "string") return null;
+      return base64ToBytes(body.content);
     },
 
     async commit(env, { parentSha, baseTree, message, files }) {

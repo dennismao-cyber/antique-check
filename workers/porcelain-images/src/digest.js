@@ -7,6 +7,7 @@ export const FILE_RE = /^(?:lot-\d{3,6}|highlight-\d{1,4}|cover)\.jpg$/;
 
 const IMAGE_PATH_RE = /^porcelain\/images\/\d{4}-\d{2}-\d{2}\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:lot-\d{3,6}|highlight-\d{1,4}|cover)\.jpg$/;
 const DATA_PATH_RE = /^porcelain\/data\/\d{4}-\d{2}-\d{2}\.json$/;
+const INDEX_PATH = "porcelain/data/index.json";
 
 export class DigestError extends Error {
   constructor(status, message) {
@@ -62,12 +63,20 @@ export function fileNameForLot(sale, index) {
   return `highlight-${number}.jpg`;
 }
 
+export function assertReadable(path) {
+  if (unsafePath(path)) throw new DigestError(400, "路径不安全");
+  if (path === INDEX_PATH || IMAGE_PATH_RE.test(path) || DATA_PATH_RE.test(path)) return;
+  throw new DigestError(400, "只能读取日报 JSON 或当天图片");
+}
+
 export function assertWritable(path) {
-  if (typeof path !== "string" || path.includes("..") || path.includes("\\") || path.startsWith("/")) {
-    throw new DigestError(400, "路径不安全");
-  }
+  if (unsafePath(path)) throw new DigestError(400, "路径不安全");
   if (IMAGE_PATH_RE.test(path) || DATA_PATH_RE.test(path)) return;
   throw new DigestError(400, "只能写入这天的图片或当天 JSON");
+}
+
+function unsafePath(path) {
+  return typeof path !== "string" || path.includes("..") || path.includes("\\") || path.startsWith("/");
 }
 
 function relativePath(date, saleId, filename) {

@@ -101,6 +101,16 @@ img { max-width: 100%; }
 }
 .summary { margin: 8px 16px 2px; font-size: 14.5px; }
 .summary .num { color: var(--cinnabar); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pdf-row { margin: 0 16px 8px; }
+.pdf-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(30, 77, 120, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qinghua-deep);
+  letter-spacing: 0.08em;
+}
 .section-label {
   margin: 18px 16px 8px;
   color: var(--muted);

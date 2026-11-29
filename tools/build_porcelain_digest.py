@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the mobile porcelain digest from the daily spreadsheet.
+"""Build one day's porcelain JSON and images from the daily spreadsheet.
 
-The page at porcelain/ only reads JSON. Tomorrow's update is:
+The public GitHub Pages URL is an offline stub. Reading the day is the PDF
+from tools/build_porcelain_pdf.py. Tomorrow's data update is:
 
     python3 tools/build_porcelain_digest.py \
         --xlsx path/to/chinese-porcelain-auctions-YYYY-MM-DD.xlsx \
@@ -10,10 +11,9 @@ The page at porcelain/ only reads JSON. Tomorrow's update is:
 That rewrites porcelain/data/YYYY-MM-DD.json, refreshes porcelain/data/index.json,
 and downloads catalogue images into porcelain/images/YYYY-MM-DD/.
 
-It does not rewrite the page shell. porcelain/index.html, porcelain/style.css
-and porcelain/app.js are the oriental H5 (data-skin="oriental"). A daily run
-only swaps JSON and images, so the layout survives the rebuild. assert_page_chrome()
-refuses to publish a digest if that shell has been dropped.
+It does not rewrite the public page. porcelain/index.html is an offline stub.
+A daily run only swaps JSON and images. assert_page_chrome() refuses to run
+if that stub has been replaced by the old public digest.
 
 Pass --skip-fetch to rebuild the JSON from the spreadsheet without touching
 the network. Image files already on disk are kept.
@@ -1119,20 +1119,16 @@ def summarize(digest: dict) -> None:
 
 
 def assert_page_chrome() -> None:
-    """The oriental H5 is hand-written. Daily runs must not ship without it."""
+    """The public digest is offline. Daily runs must not put the H5 back."""
     html = (PORCELAIN / "index.html").read_text(encoding="utf-8")
-    css = (PORCELAIN / "style.css").read_text(encoding="utf-8")
-    script = (PORCELAIN / "app.js").read_text(encoding="utf-8")
     problems = []
-    if 'data-skin="oriental"' not in html:
-        problems.append('index.html lost data-skin="oriental"')
-    if "--qinghua:" not in css:
-        problems.append("style.css lost the qinghua skin")
-    if "即将进行中" not in script or "估价" not in script:
-        problems.append("app.js lost the digest layout")
+    if "已下线" not in html:
+        problems.append("porcelain/index.html is not the offline stub")
+    if 'src="app.js"' in html or "data-skin" in html:
+        problems.append("porcelain/index.html still boots the public digest")
     if problems:
         raise SystemExit(
-            "porcelain page chrome would not survive this rebuild:\n- " + "\n- ".join(problems)
+            "porcelain public page would come back:\n- " + "\n- ".join(problems)
         )
 
 
@@ -1145,7 +1141,7 @@ def main() -> None:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
         raise SystemExit("--date must be YYYY-MM-DD")
     assert_page_chrome()
-    print("page chrome kept (oriental H5)")
+    print("public digest stays offline")
     started = time.time()
     digest = build(args.xlsx, args.date, fetch=not args.skip_fetch)
     write_digest(digest)

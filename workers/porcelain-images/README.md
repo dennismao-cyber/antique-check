@@ -2,7 +2,7 @@
 
 缺图后台只从本 Worker 进入。打开部署后打印的 Worker 地址，先填口令，通过之后才是补图页。
 
-`https://dennismao-cyber.github.io/antique-check/porcelain/admin/` 不是入口。那个地址只写着「这个入口已关闭」，因为 GitHub Pages 挡不住别人打开。
+公开网页 `https://dennismao-cyber.github.io/antique-check/porcelain/` 只显示「日报已下线」。`/porcelain/admin/` 也不是入口。补图只从部署后 Wrangler 打印的 Worker 地址进入，补完再生成 PDF。步骤见上一节。不要把 Worker 地址写进 Pages 页面。
 
 ## 合并之后要做的事
 
@@ -43,7 +43,15 @@ npx wrangler deploy
 
 补图页和上传都在这个 Worker 上，所以不再需要 `config.js`，也不再向 GitHub Pages 的后台地址开放 CORS。浏览器跨站请求会被拒绝。只有和 Worker 同一个来源可以读接口。
 
-日报 JSON 由 Worker 在登录之后向公开的 Pages 数据地址代读（`porcelain/data/`）。未登录读不到这个接口。数据本身仍是公开日报。
+日报 JSON 由 Worker 在登录之后从仓库读取（`porcelain/data/`），不再向公开网页要。未登录读不到这个接口。仓库如果仍是公开的，知道路径的人仍可能直接打开 JSON；Pages 的构建会尽量不把 `data/` 和 `images/` 发到网站上。
+
+登录后的页面有「生成 PDF」。它按当天 JSON 和已提交的图片做一份手机宽度的 PDF，只在这个 Worker 里下载，用来发邮件。图特别多时，Cloudflare 的子请求上限可能带不全图片，这时在仓库里跑：
+
+```bash
+python3 tools/build_porcelain_pdf.py --date YYYY-MM-DD
+```
+
+脚本用系统里的完整中文字体，写出 `porcelain/pdf/YYYY-MM-DD.pdf`。这个目录被 git 忽略，也不要放到 Pages 上。Worker 里的 PDF 用的是文泉驿微米黑的一块子集，个别生僻字可能空一格；要逐字都在，用脚本。
 
 `POST /upload` 需要会话 cookie，或请求头 `X-Admin-Password`。
 
@@ -54,4 +62,4 @@ npx wrangler deploy
 - 同时改 `porcelain/data/YYYY-MM-DD.json` 里对应的 `lot.image`。这场原来没有 `cover` 时，用这张图当封面。不改 `index.json`，也不改别的路径。
 - 专场和拍品必须已经在当天 JSON 里。
 
-提交人是 token 对应的 GitHub 账号。Pages 从 `main` 重新发布，通常一两分钟后日报里能看到图。
+提交人是 token 对应的 GitHub 账号。图片进仓库，公开网页不再展示日报。要在 PDF 里看到新图，再点一次「生成 PDF」，或再跑上面的脚本。

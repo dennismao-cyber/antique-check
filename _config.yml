@@ -1,0 +1,13 @@
+# GitHub Pages publishes this repository from the root.
+# The quiz at the site root stays. The porcelain catalog is not a public page.
+exclude:
+  - porcelain/data
+  - porcelain/images
+  - porcelain/pdf
+  - porcelain/app.js
+  - porcelain/style.css
+  - porcelain/europe/app.js
+  - porcelain/europe/style.css
+  - porcelain/europe/data
+  - workers
+  - tools

@@ -101,8 +101,6 @@ python3 -m http.server 8080
 
 ## 瓷器日报
 
-案头最底下有一行「瓷器日报」，打开的是手机上的拍卖摘要，地址在 `porcelain/`。鉴定本身还在网站根目录，没有挪走。
+鉴定案头上的「瓷器日报」链到 `porcelain/`。那个地址现在只显示「日报已下线」，不再公开专场和拍品。
 
-公开页面是 `https://dennismao-cyber.github.io/antique-check/porcelain/`。GitHub Pages 从 `main` 分支的仓库根目录发布，合并之后这条路径就会生效。
-
-怎么换一天的内容，写在 `porcelain/README.md`。页面只读 `porcelain/data/` 里的 JSON，不用改前端。
+补图在私人 Worker 里做，读的时候生成 PDF。步骤写在 `porcelain/README.md` 和 `workers/porcelain-images/README.md`。不要把 Worker 地址写进公开页面。

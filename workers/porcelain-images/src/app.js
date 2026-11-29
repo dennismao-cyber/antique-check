@@ -4,10 +4,10 @@ import { DATE_RE, applyUpload, commitMessage } from "./digest.js";
 import { gatePage } from "./gate.js";
 import { createGitHub } from "./github.js";
 import { resizeToJpeg, sniffImage } from "./image.js";
+import { renderDigestPdf } from "./pdf.js";
 import { authorized, clearCookie, sessionCookie } from "./session.js";
 
 const MAX_BYTES = 8 * 1024 * 1024;
-const DATA_BASE = "https://dennismao-cyber.github.io/antique-check/porcelain/data/";
 
 const PRIVATE = {
   "cache-control": "private, no-store",
@@ -34,7 +34,7 @@ export function createApp({
   resizeImage = resizeToJpeg,
   github = createGitHub(),
   assets = {},
-  pagesFetch = fetch,
+  fontBytes = null,
 } = {}) {
   return {
     async fetch(request, env) {
@@ -68,7 +68,13 @@ export function createApp({
         if ((path === "/api/index" || path.startsWith("/api/day/")) && request.method === "GET") {
           if (!env || !env.ADMIN_PASSWORD) return jsonResponse({ error: "Worker 还没设置 ADMIN_PASSWORD" }, 503, request);
           if (!allowed) return jsonResponse({ error: "口令不对" }, 401, request);
-          return await proxyDigest(path, pagesFetch, request);
+          return await proxyDigest(path, env, github, request);
+        }
+        if (path === "/api/pdf" && request.method === "GET") {
+          if (!env || !env.ADMIN_PASSWORD) return jsonResponse({ error: "Worker 还没设置 ADMIN_PASSWORD" }, 503, request);
+          if (!allowed) return jsonResponse({ error: "口令不对" }, 401, request);
+          const date = new URL(request.url).searchParams.get("date") || "";
+          return await pdfDownload(request, env, github, fontBytes, date);
         }
         if (path === "/upload" && request.method === "POST") {
           if (!env || !env.ADMIN_PASSWORD) return jsonResponse({ error: "Worker 还没设置 ADMIN_PASSWORD" }, 503, request);
@@ -127,7 +133,7 @@ async function login(request, env) {
   });
 }
 
-async function proxyDigest(path, pagesFetch, request) {
+async function proxyDigest(path, env, github, request) {
   let file = "index.json";
   if (path.startsWith("/api/day/")) {
     const date = path.slice("/api/day/".length);
@@ -136,13 +142,14 @@ async function proxyDigest(path, pagesFetch, request) {
     }
     file = `${date}.json`;
   }
-  const response = await pagesFetch(`${DATA_BASE}${file}`, {
-    headers: { accept: "application/json", "user-agent": "porcelain-missing-images" },
-    cache: "no-store",
-    redirect: "manual",
-  });
-  if (response.status !== 200) return jsonResponse({ error: "读不到日报" }, 502, request);
-  const text = await response.text();
+  const branch = await github.getBranch(env);
+  let text;
+  try {
+    text = await github.getText(env, `porcelain/data/${file}`, branch.sha);
+  } catch (error) {
+    if (error.status === 404) return jsonResponse({ error: "读不到日报" }, 404, request);
+    throw error;
+  }
   let data;
   try {
     data = JSON.parse(text);
@@ -156,6 +163,29 @@ async function proxyDigest(path, pagesFetch, request) {
     status: 200,
     headers: {
       "content-type": "application/json; charset=utf-8",
+      ...PRIVATE,
+      ...corsHeaders(request),
+    },
+  });
+}
+
+async function pdfDownload(request, env, github, fontBytes, date) {
+  if (!DATE_RE.test(date)) return jsonResponse({ error: "日期格式应为 YYYY-MM-DD" }, 400, request);
+  if (!fontBytes) return jsonResponse({ error: "Worker 还没放进中文字体" }, 500, request);
+  const branch = await github.getBranch(env);
+  const text = await github.getText(env, `porcelain/data/${date}.json`, branch.sha);
+  const digest = JSON.parse(text);
+  if (digest.date !== date) return jsonResponse({ error: "这一天的数据和日期对不上" }, 502, request);
+  const pdf = await renderDigestPdf({
+    digest,
+    fontBytes,
+    loadImage: (repoPath) => github.getBytes(env, repoPath, branch.sha),
+  });
+  return new Response(pdf, {
+    status: 200,
+    headers: {
+      "content-type": "application/pdf",
+      "content-disposition": `attachment; filename="porcelain-${date}.pdf"`,
       ...PRIVATE,
       ...corsHeaders(request),
     },

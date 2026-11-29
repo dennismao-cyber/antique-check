@@ -52,12 +52,19 @@ function fakeGitHub(initial) {
     async getBranch() { return { sha }; },
     async getCommit() { return { treeSha: `tree-${sha}` }; },
     async getText(_env, path) {
-      if (!path.endsWith(".json")) {
-        const error = new Error("missing");
-        error.status = 404;
-        throw error;
+      if (path.endsWith("/index.json")) {
+        return JSON.stringify({
+          latest: "2026-11-29",
+          days: [{ date: "2026-11-29", file: "2026-11-29.json", label: "2026年11月29日" }],
+        });
       }
-      return text;
+      if (path.endsWith(".json")) return text;
+      const error = new Error("missing");
+      error.status = 404;
+      throw error;
+    },
+    async getBytes() {
+      return jpeg;
     },
     async commit(_env, spec) {
       commits.push({
@@ -93,7 +100,7 @@ function env(extra = {}) {
   };
 }
 
-function appWith(github, pagesFetch) {
+function appWith(github, fontBytes) {
   return createApp({
     resizeImage: async (bytes) => {
       if (bytes[4] === 0x66) throw new Error("heic");
@@ -101,7 +108,9 @@ function appWith(github, pagesFetch) {
     },
     github,
     assets,
-    pagesFetch,
+    fontBytes: fontBytes === undefined
+      ? readFileSync(new URL("../fonts/wqy-subset.ttf", import.meta.url))
+      : fontBytes,
   });
 }
 
@@ -130,11 +139,7 @@ test("password compare does not accept a different secret", async () => {
 
 test("the gate hides the admin until the password sets a cookie", async () => {
   const github = fakeGitHub(digestText());
-  let pagesCalled = 0;
-  const app = appWith(github, async () => {
-    pagesCalled += 1;
-    return new Response(JSON.stringify({ latest: "2026-11-29", days: [] }), { status: 200 });
-  });
+  const app = appWith(github);
 
   const gate = await app.fetch(new Request(`${WORKER}/`), env());
   const gateHtml = await gate.text();
@@ -150,7 +155,6 @@ test("the gate hides the admin until the password sets a cookie", async () => {
 
   const hidden = await app.fetch(new Request(`${WORKER}/api/index`), env());
   assert.equal(hidden.status, 401);
-  assert.equal(pagesCalled, 0);
 
   const wrong = await app.fetch(new Request(`${WORKER}/login`, {
     method: "POST",
@@ -193,7 +197,14 @@ test("the gate hides the admin until the password sets a cookie", async () => {
   const index = await app.fetch(new Request(`${WORKER}/api/index`, { headers: { cookie } }), env());
   assert.equal(index.status, 200);
   assert.equal((await index.json()).latest, "2026-11-29");
-  assert.equal(pagesCalled, 1);
+
+  const pdf = await app.fetch(new Request(`${WORKER}/api/pdf?date=2026-11-29`, { headers: { cookie } }), env());
+  const body = new Uint8Array(await pdf.arrayBuffer());
+  assert.equal(pdf.status, 200);
+  assert.match(pdf.headers.get("content-type"), /application\/pdf/);
+  assert.equal(String.fromCharCode(...body.slice(0, 5)), "%PDF-");
+  const locked = await app.fetch(new Request(`${WORKER}/api/pdf?date=2026-11-29`), env());
+  assert.equal(locked.status, 401);
 });
 
 test("upload commits the image and the day json, then retries a lost race", async () => {
