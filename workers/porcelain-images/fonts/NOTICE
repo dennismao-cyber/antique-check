@@ -1,0 +1,4 @@
+WenQuanYi Micro Hei, subset for the private digest PDF.
+Source: WenQuanYi Project (wqy-microhei).
+License: Apache License 2.0, or GPL-3.0 with the font embedding exception.
+This file only keeps the glyphs needed for the digest. It is not the full font.
