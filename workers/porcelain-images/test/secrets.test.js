@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
@@ -30,6 +30,12 @@ test("the repo does not contain a GitHub token or admin password", () => {
   assert.equal(/GITHUB_TOKEN\s*=/.test(toml), false);
   assert.match(toml, /secret put ADMIN_PASSWORD/);
   assert.match(toml, /secret put GITHUB_TOKEN/);
+  const closed = readFileSync(join(root, "porcelain/admin/index.html"), "utf8");
+  assert.match(closed, /这个入口已关闭/);
+  assert.equal(closed.includes("workers.dev"), false);
+  assert.equal(closed.includes("缺图拍品"), false);
+  assert.equal(closed.includes("admin.js"), false);
+  assert.equal(closed.includes("打开官网"), false);
 });
 
 test("the public digest does not link to the admin", () => {

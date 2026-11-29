@@ -1,23 +1,33 @@
-// The admin is served from GitHub Pages. Do not reflect other origins.
-export const PAGES_ORIGIN = "https://dennismao-cyber.github.io";
+// The admin is same-origin with this Worker. Do not reflect other sites.
+export function requestOrigin(request) {
+  return new URL(request.url).origin;
+}
 
-export function corsHeaders(origin) {
+export function corsHeaders(request) {
+  const origin = request.headers.get("origin") || "";
   const headers = { vary: "Origin" };
-  if (origin !== PAGES_ORIGIN) return headers;
-  headers["access-control-allow-origin"] = PAGES_ORIGIN;
-  headers["access-control-allow-methods"] = "POST, OPTIONS";
+  if (!origin || origin !== requestOrigin(request)) return headers;
+  headers["access-control-allow-origin"] = origin;
+  headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
   headers["access-control-allow-headers"] = "content-type, x-admin-password";
+  headers["access-control-allow-credentials"] = "true";
   headers["access-control-max-age"] = "86400";
   return headers;
 }
 
-export function jsonResponse(body, status, origin) {
+export function jsonResponse(body, status, request) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
-      ...corsHeaders(origin),
+      "referrer-policy": "no-referrer",
+      ...corsHeaders(request),
     },
   });
+}
+
+export function foreignOrigin(request) {
+  const origin = request.headers.get("origin") || "";
+  return Boolean(origin) && origin !== requestOrigin(request);
 }

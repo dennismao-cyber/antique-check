@@ -1,8 +1,7 @@
 import { DATE_RE, itemKey, listWork, officialLink, priceLine } from "./logic.js";
 
 const STATUS = { live: "进行中", upcoming: "即将开始", ended: "刚结束" };
-const PASS_KEY = "porcelain-admin-pass";
-const WORKER_KEY = "porcelain-admin-worker";
+const DIGEST = "https://dennismao-cyber.github.io/antique-check/porcelain/";
 
 const app = document.getElementById("app");
 const state = {
@@ -22,45 +21,12 @@ function esc(value) {
     .replace(/"/g, "&quot;");
 }
 
-function storageGet(store, key) {
-  try { return store.getItem(key) || ""; } catch { return ""; }
-}
-
-function storageSet(store, key, value) {
-  try {
-    if (value) store.setItem(key, value);
-    else store.removeItem(key);
-  } catch { /* private mode */ }
-}
-
-function configuredWorker() {
-  const fromConfig = window.PORCELAIN_ADMIN && window.PORCELAIN_ADMIN.workerUrl;
-  return cleanWorkerUrl(fromConfig);
-}
-
-function workerUrl() {
-  return cleanWorkerUrl(storageGet(localStorage, WORKER_KEY)) || configuredWorker();
-}
-
-function cleanWorkerUrl(value) {
-  try {
-    const url = new URL(String(value || "").trim());
-    if (url.protocol !== "https:") return "";
-    if (url.username || url.password) return "";
-    url.hash = "";
-    url.search = "";
-    return url.toString().replace(/\/$/, "");
-  } catch {
-    return "";
-  }
-}
-
-function password() {
-  return storageGet(sessionStorage, PASS_KEY);
-}
-
 async function loadIndex() {
-  const response = await fetch(new URL("../data/index.json", import.meta.url), { cache: "no-store" });
+  const response = await fetch("/api/index", { cache: "no-store" });
+  if (response.status === 401) {
+    location.assign("/");
+    return;
+  }
   if (!response.ok) throw new Error("读不到日期索引");
   state.index = await response.json();
   const latest = state.index.latest;
@@ -70,7 +36,11 @@ async function loadIndex() {
 
 async function loadDay(date) {
   if (!DATE_RE.test(date)) throw new Error("日期不对");
-  const response = await fetch(new URL(`../data/${date}.json`, import.meta.url), { cache: "no-store" });
+  const response = await fetch(`/api/day/${date}`, { cache: "no-store" });
+  if (response.status === 401) {
+    location.assign("/");
+    return;
+  }
   if (!response.ok) throw new Error("读不到这一天的日报");
   const digest = await response.json();
   if (!digest || digest.date !== date) throw new Error("这一天的数据和日期对不上");
@@ -146,6 +116,7 @@ function card(item, extra) {
 }
 
 function render() {
+  if (!state.digest && !state.error) return;
   if (state.error) {
     app.innerHTML = `<p class="error">${esc(state.error)}</p>`;
     return;
@@ -159,16 +130,6 @@ function render() {
   const doneKeys = new Set(state.done.map((item) => item.key));
   const missing = lots.filter((item) => !doneKeys.has(itemKey(item)));
   const low = covers.filter((item) => !doneKeys.has(itemKey(item)));
-  const pass = password();
-  const savedWorker = cleanWorkerUrl(storageGet(localStorage, WORKER_KEY));
-  const activeWorker = workerUrl();
-  const notice = state.notice ? `<p class="status is-bad">${esc(state.notice)}</p>` : "";
-  const passBlock = pass
-    ? `<p class="pass-line">口令已记在这次打开里。<button type="button" class="text-btn" data-action="clear-pass">更换口令</button></p>`
-    : `<form class="pass" data-pass-form><label for="pass">口令</label><input id="pass" type="password" name="password" autocomplete="current-password" enterkeyhint="done" placeholder="管理员口令"><button type="submit">记住口令</button>${notice}</form>`;
-  const workerBlock = activeWorker && !savedWorker
-    ? `<p class="pass-line">上传发到 config.js 里的 Worker。</p>`
-    : `<form class="pass" data-worker-form><label for="worker">Worker 地址</label><input id="worker" type="url" inputmode="url" placeholder="https://….workers.dev" value="${esc(savedWorker || configuredWorker())}"><button type="submit">${savedWorker ? "改用这个地址" : "记在这台手机上"}</button><p class="link-note">${activeWorker ? "上传会发到这个地址。要每台设备都能用，把同一地址写进 config.js。" : "config.js 里还是空的。部署之后把 wrangler 打印的地址填在这里，或写进 config.js 再推上去。"}</p></form>`;
   const doneHtml = state.done.length
     ? `<p class="section-label">刚补上</p>` + state.done.map((item) => card(item.item, item)).join("")
     : "";
@@ -182,8 +143,8 @@ function render() {
   app.innerHTML =
     `<div class="date-line"><label for="day">日期</label><select id="day" data-day>${options}</select></div>` +
     `<p class="summary"><span class="num">${missing.length}</span> 件拍品缺图，<span class="num">${low.length}</span> 场还没有封面</p>` +
-    passBlock + workerBlock + doneHtml + missingHtml + lowHtml +
-    `<footer class="foot"><p class="fine">传上去会直接提交到仓库的 main。GitHub Pages 通常一两分钟后，日报里才能看到。</p><p class="foot-links"><a href="../">看当天日报</a></p></footer>`;
+    doneHtml + missingHtml + lowHtml +
+    `<footer class="foot"><p class="fine">传上去会直接提交到仓库的 main。GitHub Pages 通常一两分钟后，日报里才能看到。</p><p class="foot-links"><a href="${DIGEST}">看当天日报</a></p></footer>`;
   window.scrollTo(0, y);
 }
 
@@ -218,7 +179,7 @@ async function prepareFile(file) {
     const name = String(file.name || "").toLowerCase();
     const type = String(file.type || "").toLowerCase();
     const heic = type.includes("heic") || type.includes("heif") || name.endsWith(".heic") || name.endsWith(".heif");
-    if (heic) throw new Error(error && error.message && error.message.includes("HEIC") ? error.message : "这台浏览器读不了 HEIC。请改存成 JPEG，或截一张图再传。");
+    if (heic) throw new Error("这台浏览器读不了 HEIC。请改存成 JPEG，或截一张图再传。");
     if (file.size <= 8 * 1024 * 1024 && /jpeg|png|webp/.test(type)) return file;
     throw error instanceof Error ? error : new Error("这张图读不了");
   }
@@ -252,22 +213,6 @@ async function onFile(input) {
   const file = input.files && input.files[0];
   input.value = "";
   if (!item || !file) return;
-  if (!password()) {
-    const status = cardEl.querySelector(".status");
-    const note = document.createElement("p");
-    note.className = "status is-bad";
-    note.textContent = "先填口令";
-    if (status) status.replaceWith(note);
-    else cardEl.appendChild(note);
-    const pass = document.getElementById("pass");
-    if (pass) pass.focus();
-    return;
-  }
-  const endpoint = workerUrl();
-  if (!endpoint) {
-    showStatus(cardEl, "还没有 Worker 地址", true);
-    return;
-  }
   state.pending = key;
   showStatus(cardEl, "正在写入仓库…", false);
   input.disabled = true;
@@ -282,38 +227,25 @@ async function onFile(input) {
       body.set("lotIndex", String(item.index));
     }
     body.set("file", prepared, prepared.name || "upload.jpg");
-    let response;
-    try {
-      response = await fetch(`${endpoint}/upload`, {
-        method: "POST",
-        headers: { "x-admin-password": password() },
-        body,
-      });
-    } catch {
-      throw new Error("上传没发出去。请用 GitHub Pages 上的这个页面，Worker 不接受别的网站。");
-    }
+    const response = await fetch("/upload", { method: "POST", body });
     let payload = {};
     try { payload = await response.json(); } catch { payload = {}; }
     if (response.status === 401) {
-      storageSet(sessionStorage, PASS_KEY, "");
-      state.pending = "";
-      state.notice = "口令不对";
-      render();
+      location.assign("/");
       return;
     }
     if (!response.ok) throw new Error(payload.error || "写入失败");
     const preview = URL.createObjectURL(prepared);
     const previous = state.done.find((entry) => entry.key === key);
     if (previous && previous.preview) URL.revokeObjectURL(previous.preview);
-    const entry = {
+    state.done = [{
       key,
       item,
       preview,
       image: payload.image || "",
       coverUpdated: !!payload.coverUpdated,
       error: "",
-    };
-    state.done = [entry].concat(state.done.filter((existing) => existing.key !== key));
+    }].concat(state.done.filter((existing) => existing.key !== key));
     state.pending = "";
     render();
   } catch (error) {
@@ -333,26 +265,6 @@ function showStatus(cardEl, text, bad) {
   status.textContent = text;
 }
 
-function savePass(form) {
-  const input = form.querySelector("input");
-  const value = input ? input.value.trim() : "";
-  if (!value) return;
-  storageSet(sessionStorage, PASS_KEY, value);
-  state.notice = "";
-  render();
-}
-
-function saveWorker(form) {
-  const input = form.querySelector("input");
-  const value = cleanWorkerUrl(input ? input.value : "");
-  if (input && input.value.trim() && !value) {
-    showStatus(form, "地址要以 https:// 开头", true);
-    return;
-  }
-  storageSet(localStorage, WORKER_KEY, value);
-  render();
-}
-
 app.addEventListener("change", (event) => {
   const target = event.target;
   if (target.matches("select[data-day]")) {
@@ -362,21 +274,6 @@ app.addEventListener("change", (event) => {
     });
   }
   if (target.matches("input[type=file]")) onFile(target);
-});
-
-app.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (event.target.matches("[data-pass-form]")) savePass(event.target);
-  if (event.target.matches("[data-worker-form]")) saveWorker(event.target);
-});
-
-app.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.action === "clear-pass") {
-    storageSet(sessionStorage, PASS_KEY, "");
-    render();
-  }
 });
 
 loadIndex().then(render).catch((error) => {

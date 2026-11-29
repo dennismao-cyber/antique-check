@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { listWork, officialLink, priceLine } from "../../../porcelain/admin/logic.js";
+import { listWork, officialLink, priceLine } from "../public/logic.js";
 
 const day = JSON.parse(readFileSync(new URL("../../../porcelain/data/2026-11-29.json", import.meta.url), "utf8"));
 

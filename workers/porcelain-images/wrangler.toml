@@ -25,3 +25,9 @@ head_sampling_rate = 1
 GITHUB_OWNER = "dennismao-cyber"
 GITHUB_REPO = "antique-check"
 GITHUB_BRANCH = "main"
+
+# Bundle the admin UI as text. The Worker serves it only after login.
+[[rules]]
+type = "Text"
+globs = [ "public/**/*.html", "public/**/*.css", "public/**/*.js" ]
+fallthrough = true

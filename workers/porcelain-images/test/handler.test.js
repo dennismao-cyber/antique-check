@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { png } from "./png.js";
-import { PAGES_ORIGIN } from "../src/cors.js";
-import { createApp } from "../src/index.js";
+import { createApp } from "../src/app.js";
 import { passwordOk } from "../src/auth.js";
+import { COOKIE_NAME } from "../src/session.js";
 
+const WORKER = "https://porcelain.example";
 const jpeg = (() => {
   const bytes = new Uint8Array(32);
   bytes[0] = 0xff;
@@ -13,6 +15,20 @@ const jpeg = (() => {
   bytes[3] = 0xd9;
   return bytes;
 })();
+
+function asset(name, type) {
+  return {
+    body: readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8"),
+    type,
+  };
+}
+
+const assets = {
+  "/": asset("index.html", "text/html; charset=utf-8"),
+  "/admin.css": asset("admin.css", "text/css; charset=utf-8"),
+  "/admin.js": asset("admin.js", "text/javascript; charset=utf-8"),
+  "/logic.js": asset("logic.js", "text/javascript; charset=utf-8"),
+};
 
 function digestText() {
   return `${JSON.stringify({
@@ -77,7 +93,19 @@ function env(extra = {}) {
   };
 }
 
-function uploadRequest({ password = "secret", origin = PAGES_ORIGIN, file = png(8, 8, () => [1, 2, 3, 255]), fields = {} } = {}) {
+function appWith(github, pagesFetch) {
+  return createApp({
+    resizeImage: async (bytes) => {
+      if (bytes[4] === 0x66) throw new Error("heic");
+      return jpeg;
+    },
+    github,
+    assets,
+    pagesFetch,
+  });
+}
+
+function uploadRequest({ password = "secret", origin = WORKER, cookie = "", file = png(8, 8, () => [1, 2, 3, 255]), fields = {} } = {}) {
   const form = new FormData();
   form.set("date", "2026-11-29");
   form.set("saleId", "christies-16");
@@ -86,14 +114,11 @@ function uploadRequest({ password = "secret", origin = PAGES_ORIGIN, file = png(
   form.set("lotIndex", "0");
   for (const [key, value] of Object.entries(fields)) form.set(key, value);
   form.set("file", new File([file], "lot.png", { type: "image/png" }));
-  return new Request("https://porcelain-missing-images.example.workers.dev/upload", {
-    method: "POST",
-    headers: {
-      origin,
-      "x-admin-password": password,
-    },
-    body: form,
-  });
+  const headers = {};
+  if (origin) headers.origin = origin;
+  if (password) headers["x-admin-password"] = password;
+  if (cookie) headers.cookie = cookie;
+  return new Request(`${WORKER}/upload`, { method: "POST", headers, body: form });
 }
 
 test("password compare does not accept a different secret", async () => {
@@ -103,10 +128,78 @@ test("password compare does not accept a different secret", async () => {
   assert.equal(await passwordOk("", "secret"), false);
 });
 
+test("the gate hides the admin until the password sets a cookie", async () => {
+  const github = fakeGitHub(digestText());
+  let pagesCalled = 0;
+  const app = appWith(github, async () => {
+    pagesCalled += 1;
+    return new Response(JSON.stringify({ latest: "2026-11-29", days: [] }), { status: 200 });
+  });
+
+  const gate = await app.fetch(new Request(`${WORKER}/`), env());
+  const gateHtml = await gate.text();
+  assert.equal(gate.status, 200);
+  assert.match(gateHtml, /action="\/login"/);
+  assert.equal(gateHtml.includes("/admin.js"), false);
+  assert.equal(gateHtml.includes("缺图拍品"), false);
+  assert.equal(gateHtml.includes("workers.dev"), false);
+
+  const script = await app.fetch(new Request(`${WORKER}/admin.js`), env());
+  assert.equal(script.status, 404);
+  assert.equal((await script.text()).includes("打开官网"), false);
+
+  const hidden = await app.fetch(new Request(`${WORKER}/api/index`), env());
+  assert.equal(hidden.status, 401);
+  assert.equal(pagesCalled, 0);
+
+  const wrong = await app.fetch(new Request(`${WORKER}/login`, {
+    method: "POST",
+    headers: { origin: WORKER, "content-type": "application/x-www-form-urlencoded" },
+    body: "password=nope",
+  }), env());
+  assert.equal(wrong.status, 401);
+  assert.equal(wrong.headers.get("set-cookie"), null);
+  assert.match(await wrong.text(), /口令不对/);
+
+  const login = await app.fetch(new Request(`${WORKER}/login`, {
+    method: "POST",
+    headers: { origin: WORKER, "content-type": "application/x-www-form-urlencoded" },
+    body: "password=secret",
+  }), env());
+  assert.equal(login.status, 303);
+  assert.equal(login.headers.get("location"), "/");
+  const setCookie = login.headers.get("set-cookie");
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /Secure/);
+  assert.match(setCookie, /SameSite=Strict/);
+  assert.equal(setCookie.includes("secret"), false);
+  const cookie = setCookie.split(";")[0];
+  assert.match(cookie, new RegExp(`^${COOKIE_NAME}=`));
+
+  const home = await app.fetch(new Request(`${WORKER}/`, { headers: { cookie } }), env());
+  const homeHtml = await home.text();
+  assert.equal(home.status, 200);
+  assert.match(homeHtml, /src="\/admin\.js"/);
+  assert.match(homeHtml, /data-skin="oriental"/);
+  assert.match(home.headers.get("cache-control"), /no-store/);
+
+  const code = await app.fetch(new Request(`${WORKER}/admin.js`, { headers: { cookie } }), env());
+  const source = await code.text();
+  assert.equal(code.status, 200);
+  assert.match(source, /打开官网/);
+  assert.equal(source.includes("x-admin-password"), false);
+  assert.equal(source.includes("config.js"), false);
+
+  const index = await app.fetch(new Request(`${WORKER}/api/index`, { headers: { cookie } }), env());
+  assert.equal(index.status, 200);
+  assert.equal((await index.json()).latest, "2026-11-29");
+  assert.equal(pagesCalled, 1);
+});
+
 test("upload commits the image and the day json, then retries a lost race", async () => {
   const github = fakeGitHub(digestText());
   github.failNext();
-  const app = createApp({ resizeImage: async () => jpeg, github });
+  const app = appWith(github);
   const response = await app.fetch(uploadRequest(), env());
   const body = await response.json();
   assert.equal(response.status, 200);
@@ -121,12 +214,26 @@ test("upload commits the image and the day json, then retries a lost race", asyn
   assert.match(saved.message, /^porcelain: add 2026-11-29 christies-16 lot 56$/);
   assert.match(saved.text, /KEEP-RACE/);
   assert.match(saved.text, /lot-056\.jpg/);
-  assert.equal(response.headers.get("access-control-allow-origin"), PAGES_ORIGIN);
+  assert.equal(response.headers.get("access-control-allow-origin"), WORKER);
+});
+
+test("a session cookie can upload without sending the password again", async () => {
+  const github = fakeGitHub(digestText());
+  const app = appWith(github);
+  const login = await app.fetch(new Request(`${WORKER}/login`, {
+    method: "POST",
+    headers: { origin: WORKER, "content-type": "application/x-www-form-urlencoded" },
+    body: "password=secret",
+  }), env());
+  const cookie = login.headers.get("set-cookie").split(";")[0];
+  const response = await app.fetch(uploadRequest({ password: "", cookie }), env());
+  assert.equal(response.status, 200);
+  assert.equal(github.commits.length, 1);
 });
 
 test("a second upload of the same lot replaces the file without rewriting unchanged json", async () => {
   const github = fakeGitHub(digestText());
-  const app = createApp({ resizeImage: async () => jpeg, github });
+  const app = appWith(github);
   assert.equal((await app.fetch(uploadRequest(), env())).status, 200);
   assert.equal((await app.fetch(uploadRequest(), env())).status, 200);
   assert.equal(github.commits[1].paths.length, 1);
@@ -135,13 +242,7 @@ test("a second upload of the same lot replaces the file without rewriting unchan
 
 test("auth, type, size, origin, and path checks fail closed", async () => {
   const github = fakeGitHub(digestText());
-  const app = createApp({
-    resizeImage: async (bytes) => {
-      if (bytes[4] === 0x66) throw new Error("heic");
-      return jpeg;
-    },
-    github,
-  });
+  const app = appWith(github);
   assert.equal((await app.fetch(uploadRequest({ password: "nope" }), env())).status, 401);
   assert.equal(github.commits.length, 0);
 
@@ -165,21 +266,22 @@ test("auth, type, size, origin, and path checks fail closed", async () => {
   assert.equal(traversal.status, 400);
   assert.equal(github.commits.length, 0);
 
-  const foreign = await app.fetch(uploadRequest({ origin: "https://evil.example" }), env());
-  assert.equal(foreign.status, 200);
-  assert.equal(foreign.headers.get("access-control-allow-origin"), null);
+  const pages = await app.fetch(uploadRequest({ origin: "https://dennismao-cyber.github.io" }), env());
+  assert.equal(pages.status, 403);
+  assert.equal(pages.headers.get("access-control-allow-origin"), null);
+  assert.equal(github.commits.length, 0);
 
-  const preflight = await app.fetch(new Request("https://porcelain-missing-images.example.workers.dev/upload", {
+  const preflight = await app.fetch(new Request(`${WORKER}/upload`, {
     method: "OPTIONS",
-    headers: { origin: PAGES_ORIGIN },
+    headers: { origin: WORKER },
   }), env());
   assert.equal(preflight.status, 204);
-  assert.equal(preflight.headers.get("access-control-allow-origin"), PAGES_ORIGIN);
-  assert.match(preflight.headers.get("access-control-allow-headers"), /x-admin-password/);
+  assert.equal(preflight.headers.get("access-control-allow-origin"), WORKER);
 
-  const blocked = await app.fetch(new Request("https://porcelain-missing-images.example.workers.dev/upload", {
+  const blocked = await app.fetch(new Request(`${WORKER}/upload`, {
     method: "OPTIONS",
-    headers: { origin: "https://evil.example" },
+    headers: { origin: "https://dennismao-cyber.github.io" },
   }), env());
   assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get("access-control-allow-origin"), null);
 });
