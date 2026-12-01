@@ -1,0 +1,3035 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "title": "国外中国瓷器拍卖日报",
+  "intro": "手机上看即将举行和进行中的中国瓷器专场。点一场，看拍品、图片和估价。价格以拍卖行官网为准。",
+  "caveats": [
+    "绝大多数一线拍卖行公开的是估价（Estimate），不是起拍价。页面上的「估价」都不是起拍价。",
+    "有的网站有验证墙或返回 403，那些场次只保留了表格里的文字和官方链接。",
+    "苏富比巴黎 Asian Art / 5000 Years、佳士得 Blaquier-Arrieta、Koller 的开拍时刻，表格里标了待核实。",
+    "刚结束的场次只作对照，不用于跟拍。",
+    "这是跟拍备忘，不构成价值评定或投资建议。",
+    "页面图片来自各拍卖行公开图录，仅供跟拍备忘，不是本站原创。"
+  ],
+  "fetchNotes": [
+    "本次使用 --skip-fetch，没有重新下载图片。已有的 lot-编号.jpg、highlight-*.jpg 和 cover.jpg 会继续挂上。"
+  ],
+  "houses": [
+    {
+      "id": "sothebys",
+      "name": "苏富比",
+      "nameEn": "Sotheby's",
+      "url": "https://www.sothebys.com/en/departments/chinese-works-of-art",
+      "scan": "",
+      "found": "进行中：NY CHINA/5000 YEARS（今日 GraphQL 162件，11/30 为163件；Lot 19 撤拍，瓷器/陶瓷约92件，其余标题与估价无变更）；即将：Treasures London（25件，Lot 4/7 估价未变）、Treasures Paris（41件，Lot 128 估价未变）、Asian Art / 5000 Years 巴黎线上（图录仍0件）。下一场纽约 Chinese Art 约 2027-03-16/17，已出窗口。",
+      "note": "2026-12-01：部门页、专场页与 GraphQL 可开。未见窗口内新的中国瓷器专场。预定末件结标时间戳今日读作 2026-12-03T17:12Z（11/30 为 17:13Z）。"
+    },
+    {
+      "id": "christies",
+      "name": "佳士得",
+      "nameEn": "Christie's",
+      "url": "https://www.christies.com/en/departments/chinese-ceramics-and-works-of-art",
+      "scan": "",
+      "found": "即将：Art d'Asie Paris 12/9 10:00 CET（官网过滤总数仍 111；今日解析到 Lot 1–84，Lot 85–111 因 lotsearch API 仍 503 未能打开）",
+      "note": "2026-12-01：完整 111 件仍未能在今日一次性打开（API 503）。部门页与专场页可开。未见窗口内新的中国瓷器专场。"
+    },
+    {
+      "id": "bonhams",
+      "name": "邦瀚斯",
+      "nameEn": "Bonhams",
+      "url": "https://www.bonhams.com/department/ORI-CHI/chinese-ceramics-and-works-of-art/",
+      "scan": "",
+      "found": "即将：Paris Asian Art 12/10（31819，99件及亮点估价已复核）；Paris 线上 4–11 Dec（31820，128件及 Lot 227/302/303 估价已复核）；Crosscurrents 洛杉矶线上 7–16 Dec 09:00 PST（图录仍未发布）",
+      "note": "2026-12-01：部门页 ORI-CHI 与 31819/31820/32175 专场页可开。日历页 500。即将页另见 12/1 London Fine Ceramics and Glass（32282），为欧洲陶瓷玻璃，不是中国瓷器专场，未列入。Gisèle Croës 与鼻烟壶线上场仍未作为瓷器专场单列。未见窗口内新的中国瓷器专场。"
+    },
+    {
+      "id": "woolley",
+      "name": "Woolley & Wallis",
+      "nameEn": "& Wallis",
+      "url": "https://www.woolleyandwallis.co.uk/departments/asian-art/",
+      "scan": "",
+      "found": "11/10–11刚结束；近4周内未见新瓷器专场（12月可见其他门类，非中国瓷）",
+      "note": "2026-12-01 部门页与拍卖历可开，未见 12 月中国瓷器专场。"
+    },
+    {
+      "id": "lyon",
+      "name": "Lyon & Turnbull",
+      "nameEn": "& Turnbull",
+      "url": "https://www.lyonandturnbull.com/departments/asian-art",
+      "scan": "",
+      "found": "11/6刚结束；12/9 为 Islamic & Indian Art，非中国瓷器",
+      "note": "2026-12-01 部门/拍卖历页仍 429，今日未能打开官网正文。"
+    },
+    {
+      "id": "dreweatts",
+      "name": "Dreweatts",
+      "nameEn": "",
+      "url": "https://dreweatts.com/departments/asian-art/",
+      "scan": "",
+      "found": "11/11–12刚结束；12/9 Objects of Distinction 非中国瓷器专场",
+      "note": "2026-12-01 部门页与即将页可开。12/1–2、12/8 等为其他门类，未列入。"
+    },
+    {
+      "id": "roseberys",
+      "name": "Roseberys",
+      "nameEn": "",
+      "url": "https://www.roseberys.co.uk/departments/chinese-japanese-south-asian-art",
+      "scan": "",
+      "found": "11/3–4刚结束（约四周回看窗口边缘）；部门页可开，未见12月新瓷器专场",
+      "note": "2026-12-01 部门页可开；https://www.roseberys.co.uk/auctions/upcoming 今日 404。"
+    },
+    {
+      "id": "sworders",
+      "name": "Sworders",
+      "nameEn": "",
+      "url": "https://www.sworder.co.uk/",
+      "scan": "",
+      "found": "11/11–12刚结束；检索未见12月新瓷器专场",
+      "note": "2026-12-01 官网即将页仍 202/短页面"
+    },
+    {
+      "id": "chiswick",
+      "name": "Chiswick Auctions",
+      "nameEn": "Auctions",
+      "url": "https://www.chiswickauctions.co.uk/",
+      "scan": "",
+      "found": "11/4–5刚结束；检索未见12月新瓷器专场",
+      "note": "2026-12-01 官网即将页仍 202/短页面"
+    },
+    {
+      "id": "artcurial",
+      "name": "Artcurial",
+      "nameEn": "",
+      "url": "https://www.artcurial.com/en/specialties/asian-art",
+      "scan": "",
+      "found": "即将：Asian Art 12/9 14:30 CET（301 items，Lot 7 估价经 Invaluable 再核未变）",
+      "note": "2026-12-01 以 Invaluable 目录 https://www.invaluable.com/catalog/eab46yi3pe 复核；官网专科页可开，官方日历页今日 404。"
+    },
+    {
+      "id": "millon",
+      "name": "Millon",
+      "nameEn": "",
+      "url": "https://www.millon.com/en/our-specialities/asian-art",
+      "scan": "",
+      "found": "即将：Arts d'Asie 12/10 10:00 CET（vente4539；页内可见 jeu 10 déc 10H00）",
+      "note": "2026-12-01 专场页可开；逐件估价未完整抓到；页内仍出现 vente 4157 编号，与 URL 不一致。日历页今日 404。"
+    },
+    {
+      "id": "tessier",
+      "name": "Tessier & Sarrou",
+      "nameEn": "& Sarrou",
+      "url": "https://www.tessier-sarrou.com/specialite/art-asie",
+      "scan": "",
+      "found": "即将：Arts d'Asie 12/8 14:00 CET Drouot",
+      "note": "2026-12-01 官方专场页已复核（mardi 08 décembre 2026 14:00）；无逐件价。"
+    },
+    {
+      "id": "lempertz",
+      "name": "Lempertz",
+      "nameEn": "兰佩兹",
+      "url": "https://www.lempertz.com/en/asian-art.html",
+      "scan": "",
+      "found": "即将：Asian Arts 12/11 11:00 CET 中国段 Lot 345–436（Lot 395/422 估价已复核）；Auction 1308 Asian Arts Online 12/1 10:00 CET 起（图录仍 Coming soon，采集时尚未开拍）",
+      "note": "2026-12-01 部门页与拍品页可开。1308 图录仍未上线，猜测 URL 仍 404。"
+    },
+    {
+      "id": "nagel",
+      "name": "Nagel",
+      "nameEn": "纳高",
+      "url": "https://www.auction.de/",
+      "scan": "",
+      "found": "即将：Fine Asian Art 12/8 09:30 CET China II（Lot 374 估价已再核 EUR 100,000–150,000；Day 2 日期 12/9 已核）；ZA43/ZA44 图录仍未出，专场页仍写拍卖开始后方接受登记，未能确认已开始出价",
+      "note": "2026-12-01：China II PDF 今日重新下载核对 Lot 374。ZA43/ZA44 专场页可开但无图录。拍卖历对 ZA43/ZA44 结标写 from 9.00 a.m.，与专场页 10:00 AM 不一致。"
+    },
+    {
+      "id": "koller",
+      "name": "Koller",
+      "nameEn": "科勒",
+      "url": "https://www.kollerauktionen.ch/en/zuerich/a219as/asian-art_-himalaya_-china-2/",
+      "scan": "",
+      "found": "即将：Asian Art: Himalaya, China（A219AS）12/8 11:00 CET；Invaluable 写 113 items。另有 Asian Art online only（ibid162）抽查为日本浮世绘，未列入。",
+      "note": "2026-12-01 官方专场页仍约 2.4 KB（反爬）。Invaluable 交叉：https://www.invaluable.com/catalog/hkppkzzp29 仍为 113 items。"
+    },
+    {
+      "id": "aag",
+      "name": "AAG",
+      "nameEn": "",
+      "url": "https://veilinghuisaag.com/en/departments/chinese-porcelain-and-asian-art/",
+      "scan": "",
+      "found": "近4周未见新中国瓷器专场",
+      "note": "2026-12-01 部门页连接被对端断开（RemoteDisconnected），无页面正文。检索未见12月档期。"
+    },
+    {
+      "id": "zacke",
+      "name": "Galerie Zacke",
+      "nameEn": "Zacke",
+      "url": "https://www.zacke.at/en/",
+      "scan": "",
+      "found": "即将：Holiday Sale 12/15 11:00 CET（11/26 见约516件含瓷；今日仍未复核件数）",
+      "note": "2026-12-01 官网仍 403；LA 目录页被拦。时刻沿用 11/26 已核第三方目录。今日未能复核。"
+    },
+    {
+      "id": "freemans",
+      "name": "Freeman's | Hindman",
+      "nameEn": "",
+      "url": "https://freemansauction.com/departments/asian-art",
+      "scan": "",
+      "found": "近4周未见亚洲/瓷器专场",
+      "note": "2026-12-01 官网仍 429；检索未见12月瓷器专场。"
+    },
+    {
+      "id": "doyle",
+      "name": "Doyle",
+      "nameEn": "",
+      "url": "https://www.doyle.com/",
+      "scan": "",
+      "found": "近4周未见亚洲/瓷器专场",
+      "note": "2026-12-01 官网页仍 202/短页面；检索未见12月场。"
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage Auctions",
+      "nameEn": "",
+      "url": "https://fineart.ha.com/asian-art/",
+      "scan": "",
+      "found": "近4周未见亚洲瓷器专场",
+      "note": "2026-12-01 官网仍 403；检索未见12月场。"
+    },
+    {
+      "id": "igavel",
+      "name": "iGavel",
+      "nameEn": "",
+      "url": "https://www.igavelauctions.com/",
+      "scan": "",
+      "found": "近4周无中国瓷器专场（可见日本武士收藏 Part 3 至 12/4，非中国瓷）",
+      "note": "2026-12-01 首页可开。"
+    },
+    {
+      "id": "poly",
+      "name": "保利香港",
+      "nameEn": "",
+      "url": "https://www.polyauctionhk.com/en",
+      "scan": "",
+      "found": "10月秋拍已过；近4周未见新瓷器专场",
+      "note": "2026-12-01 首页/秋拍页可开（页面偏短，约 6 KB），未见12月瓷器专场。"
+    },
+    {
+      "id": "guardian",
+      "name": "嘉德香港",
+      "nameEn": "",
+      "url": "https://www.cguardian.com.hk/en/",
+      "scan": "",
+      "found": "秋拍已过；近4周未见新瓷器专场",
+      "note": "2026-12-01 页面偏短，未见12月瓷器专场。"
+    },
+    {
+      "id": "ravenel",
+      "name": "Ravenel",
+      "nameEn": "",
+      "url": "https://www.ravenel.com/en/",
+      "scan": "",
+      "found": "台北 12/4–6 秋拍：现当代、书画工艺等（均为台北时间）；无独立瓷器专场",
+      "note": "2026-12-01 复核与此前一致，无独立瓷器专场。"
+    },
+    {
+      "id": "mainichi",
+      "name": "Mainichi Auction",
+      "nameEn": "Auction 每日拍卖",
+      "url": "https://www.my-auction.co.jp/en/schedule/index",
+      "scan": "",
+      "found": "即将：Sale 871 Asian Antiques / 第871回 古美術 12/18 13:00 JST、12/19 11:00 JST（图录仍未上线）",
+      "note": "2026-12-01 官方英日日程已复核时刻；Sale 871 猜测专场 URL 仍 404，图录未上线。Sale 869/870 未列入。"
+    },
+    {
+      "id": "liveauctioneers",
+      "name": "LiveAuctioneers",
+      "nameEn": "Fine Arts（经 LiveAuctioneers）",
+      "url": "https://www.liveauctioneers.com/c/chinese/porcelain/162/25849/",
+      "scan": "",
+      "found": "Ueluxe 12/7、Elmridge 12/5、Zacke 12/15、Aetheris Imperial Elegance 12/20、Asian Dynasties 12/9、Legacy of the Orient 12/11；Yongzhen 11/27刚结束。目录今日均未能复核。",
+      "note": "2026-12-01 目录页仍约 1 KB 挑战页。中小行品质需自辨。今日未能复核这些目录。未见可核验的新高质量瓷器专场。"
+    },
+    {
+      "id": "invaluable",
+      "name": "Invaluable",
+      "nameEn": "",
+      "url": "https://www.invaluable.com/",
+      "scan": "",
+      "found": "用于交叉核 Artcurial（eab46yi3pe，301件）、Koller（hkppkzzp29，113 items）等",
+      "note": "2026-12-01 汇集平台。Koller 件数再核仍 113。首页另见已过或中小行亚洲杂项，未单列。"
+    },
+    {
+      "id": "saleroom",
+      "name": "The Saleroom",
+      "nameEn": "",
+      "url": "https://www.the-saleroom.com/en-gb/for-sale/asian-art/chinese-works-of-art",
+      "scan": "",
+      "found": "英国地区行多已刚结束；用于结果/跟盘",
+      "note": "2026-12-01 打开仍 405。"
+    },
+    {
+      "id": "bidsquare",
+      "name": "Bidsquare",
+      "nameEn": "",
+      "url": "https://www.bidsquare.com/",
+      "scan": "",
+      "found": "本次未发现高质量独立中国瓷器专场",
+      "note": "2026-12-01 首页/检索页可开，可见多为杂项/收藏品场，未单列。"
+    },
+    {
+      "id": "drouot",
+      "name": "Drouot",
+      "nameEn": "",
+      "url": "https://drouot.com/en",
+      "scan": "",
+      "found": "Tessier 12/8、Beaussant Lefèvre Laudenbach II 12/11、Thierry de Maigret 12/11 两场段",
+      "note": "2026-12-01 Drouot 首页 200；Laudenbach Lot 483 拍品页今日仍 200，估价 €800,000–1,000,000。日历页 URL 今日 404。"
+    },
+    {
+      "id": "aguttes",
+      "name": "Aguttes",
+      "nameEn": "",
+      "url": "https://www.aguttes.com/",
+      "scan": "补充发现",
+      "found": "Arts d'Asie",
+      "note": "2026-12-01 复核：官网专场页仍写 4 décembre 2026 à 13:30（158 件）。官方新闻稿今日未见 13:30，但仍写 “Friday, December 4, at 2:30 p.m.”，与专场页 13:30 的时刻歧义仍在。表中拍卖时间仍按专场页 13:30 CET 填写并在此注明。乾隆洋彩瓶估价仍为 EUR 100,000–150,000；拍品号今日在已打开的 1–24 号中仍未读到。价格为估价非起拍价。"
+    },
+    {
+      "id": "elmridge",
+      "name": "Elmridge",
+      "nameEn": "Auctions（经 LiveAuctioneers）",
+      "url": "https://www.liveauctioneers.com/",
+      "scan": "补充发现",
+      "found": "Fine Asian Antiques & Asian Art Sale",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，未能核时钟点或逐件。日期仍仅能按平台公开目录标题保留（Dec 5, 2026，与11/29一致）。中小行，品质需自辨；非已确认的纯瓷器专场。今日未能复核目录本身。"
+    },
+    {
+      "id": "ueluxe",
+      "name": "Ueluxe",
+      "nameEn": "Art LLC（经 LiveAuctioneers）",
+      "url": "https://www.liveauctioneers.com/",
+      "scan": "补充发现",
+      "found": "Chinese Antiques (Furniture & Fine Arts)",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，未能核时钟点或逐件。日期仍仅能按平台公开目录标题保留（Dec 7, 2026，与11/29一致）。中小行，品质需自辨。今日未能复核目录本身。"
+    },
+    {
+      "id": "thierry-de-maigret",
+      "name": "Thierry",
+      "nameEn": "de Maigret",
+      "url": "https://www.thierrydemaigret.com/",
+      "scan": "补充发现",
+      "found": "Arts asiatiques et céramiques européennes",
+      "note": "2026-12-01 复核：官方仍写 11 décembre 2026 於 11h（lots 1 à 60）及 13h30（lots 61 à 421）。列表页今日仍出现 “Lots 1 à 50 sur 428”，与标题 421 略有出入，未改写官方分段。混合场，不是独立中国瓷器专场。"
+    },
+    {
+      "id": "beaussant-lef-vre-associ-s",
+      "name": "Beaussant",
+      "nameEn": "Lefèvre & Associés",
+      "url": "https://www.beaussantlefevre.com/",
+      "scan": "补充发现",
+      "found": "Succession Catherine Laudenbach II（含重要亚洲艺术收藏）",
+      "note": "2026-12-01 复核：专场页仍可见 14:00 与页内 13H30 字样；Drouot Lot 483 拍品页今日仍可打开，写 Estimation €800,000 - 1,000,000，Friday, December 11 / December 11 | 02:00 PM，与此前官方 PDF（14 h；800 000 / 1 000 000 €）一致。表中开拍时刻仍以官方 PDF 14:00 CET 为准。价格为估价非起拍价。此为遗产综合场，不是纯瓷器专场。"
+    }
+  ],
+  "sales": [
+    {
+      "id": "sothebys-1",
+      "houseId": "sothebys",
+      "status": "live",
+      "title": "CHINA / 5000 YEARS",
+      "whenShanghai": "2026-11-21 06:15 起可出价；结标约 2026-12-03 22:30 起（逐件错峰）",
+      "whenLocal": "2026-11-20 17:15 EST 起可出价；starts to close 2026-12-03 09:30 EST / 2026-12-03T14:30Z（America/New_York）",
+      "city": "纽约 / 线上",
+      "summary": "宋元明清瓷器杂项线上专场：龙泉、青白、青花、单色釉、粉彩等",
+      "period": "汉–民国（以宋元明清瓷器为主）",
+      "lotSpan": "共162件（官网 GraphQL totalCount 2026-12-01 复核；11/30 为163件）。瓷器/陶瓷约92件（本表筛入；11/30 的93件中 Lot 19 今日已从官方图录消失）。其余91件标题与估价按拍品号复核无变更。",
+      "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+      "houseUrl": "https://www.sothebys.com/en/departments/chinese-works-of-art",
+      "note": "2026-12-01 复核：专场仍为 Opened；GraphQL auctionId beaa78b7-599f-49cb-a146-67904e567314，totalCount=162（11/30 为163）。今日图录中不见 Lot 19《A copper-red glazed bottle vase, Qing dynasty, 19th century》（11/30 估价 USD 3,000–5,000），按官方现况视为已撤拍，已从「苏富比NY瓷器拍品」表删除。其余已筛入的瓷器/陶瓷拍品标题与 USD 估价与11/30完全一致。价格均为公开估价非起拍价；acceptsBids 2026-11-20T22:15Z，startsToClose 2026-12-03T14:30Z 未变；预定末件结标今日读作 2026-12-03T17:12Z（11/30 曾为 17:13Z）。逐件约1分钟间隔结标。拍品明细见「苏富比NY瓷器拍品」工作表。",
+      "price": {
+        "kind": "estimate",
+        "currency": "USD",
+        "low": 300,
+        "high": 15000,
+        "text": "估价 瓷器相关约 USD 300–15,000"
+      },
+      "cover": "images/2026-12-01/sothebys-1/lot-001.jpg",
+      "lots": [
+        {
+          "lot": "1",
+          "title": "Two molded 'Longquan' celadon-glazed 'fish' dishes, Southern Song dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-001.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "2",
+          "title": "A carved 'Longquan' celadon-glazed 'twin fish' dish, Southern Song dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-002.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "3",
+          "title": "A molded 'Longquan' celadon-glazed petal-lobed bowl, Yuan dynasty",
+          "keywords": "龙泉 · 青釉 · 元 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-003.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "4",
+          "title": "A group of three 'Longquan' celadon-glazed bowls, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-004.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "5",
+          "title": "A 'Longquan' celadon-glazed tripod cup (Jue), Ming dynasty",
+          "keywords": "龙泉 · 青釉 · 明 · 杯",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-005.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "6",
+          "title": "Three 'Longquan' celadon-glazed ribbed jarlets, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元 · 小罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-006.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "7",
+          "title": "A 'Longquan' celadon-glazed ribbed tripod censer, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元 · 炉",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 400,
+            "high": 600,
+            "text": "估价 USD 400–600"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-007.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "8",
+          "title": "A small 'Longquan' celadon-glazed handled incense burner, Yuan dynasty",
+          "keywords": "龙泉 · 青釉 · 元",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 300,
+            "high": 500,
+            "text": "估价 USD 300–500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-008.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "9",
+          "title": "A Qingbai stoneware model of a granary, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 青白 · 元",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-009.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "10",
+          "title": "A Qingbai lobed ewer and cover, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 青白 · 元 · 壶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-010.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "11",
+          "title": "A molded Qingbai 'lotus' vase, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 青白 · 元 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 400,
+            "high": 600,
+            "text": "估价 USD 400–600"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-011.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "12",
+          "title": "Two Sichuan pottery cockerel figures, Eastern Han dynasty",
+          "keywords": "汉 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-012.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "13",
+          "title": "A painted pottery figure of a soldier, Northern Wei dynasty",
+          "keywords": "俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-013.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "14",
+          "title": "An olive-glazed figure of a groom, Sui dynasty",
+          "keywords": "俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-014.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "15",
+          "title": "A painted pottery figure of an earth spirit, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2500,
+            "high": 3500,
+            "text": "估价 USD 2,500–3,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-015.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "16",
+          "title": "Five Changsha glazed pottery figural weights, Tang dynasty or later",
+          "keywords": "唐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-016.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "17",
+          "title": "A copper-red-glazed bowl, Seal mark and period of Qianlong",
+          "keywords": "乾隆 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-017.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "18",
+          "title": "A copper-red-glazed bottle vase, Qing dynasty, 18th century",
+          "keywords": "清 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-018.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "20",
+          "title": "A teadust-glazed bottle vase, Qing dynasty, 19th century",
+          "keywords": "清 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-020.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "21",
+          "title": "A coral-red-glazed vase, Qing dynasty, 18th / 19th century",
+          "keywords": "清 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-021.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "22",
+          "title": "A green-glazed bowl, Mark and period of Guangxu",
+          "keywords": "光绪 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-022.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "23",
+          "title": "A coral-ground gilt-decorated 'dragon' bowl, Mark and period of Guangxu",
+          "keywords": "光绪 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-023.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "25",
+          "title": "A gilt-decorated powder-blue-ground 'sanduo' cup, 19th / 20th century",
+          "keywords": "杯",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-025.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "26",
+          "title": "A large blue and white ‘floral’ teapot and cover, Qing dynasty, Kangxi period",
+          "keywords": "青花 · 康熙 · 清",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-026.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "27",
+          "title": "A group of three blue and white oviform jars and covers, Qing dynasty, Kangxi period",
+          "keywords": "青花 · 康熙 · 清 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-027.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "28",
+          "title": "A blue and white ‘deer and crane’ baluster jar, Qing dynasty, Kangxi period",
+          "keywords": "青花 · 康熙 · 清 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-028.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "29",
+          "title": "A large blue and white 'flowers and birds' jar, Qing dynasty, 18th / 19th century",
+          "keywords": "青花 · 清 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 5000,
+            "high": 7000,
+            "text": "估价 USD 5,000–7,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-029.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "30",
+          "title": "A pair of blue and white ‘lotus’ bowls, Marks and period of Guangxu",
+          "keywords": "青花 · 光绪 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-030.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "31",
+          "title": "A blue and white 'fisherman' dish, Qing dynasty, 19th century",
+          "keywords": "青花 · 清 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-031.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "32",
+          "title": "A blue and white ‘scholars’ jar, Ming dynasty, Jiajing / Wanli period",
+          "keywords": "青花 · 明 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-032.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "33",
+          "title": "A blue and white circular inkstone, Ming dynasty",
+          "keywords": "青花 · 明",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-033.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "34",
+          "title": "A molded blue and white 'floral' dish, Ming dynasty",
+          "keywords": "青花 · 明 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-034.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "35",
+          "title": "A doucai 'carp’ dish, Qing dynasty, 18th century",
+          "keywords": "清 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-035.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "36",
+          "title": "An iron-red decorated 'bats' bowl, Mark and period of Daoguang",
+          "keywords": "道光 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-036.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "37",
+          "title": "An inscribed famille-verte 'floral' wine cup, Qing dynasty, Kangxi period",
+          "keywords": "五彩 · 康熙 · 清 · 杯",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-037.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "38",
+          "title": "A wucai 'figural' beaker vase, Qing dynasty, 19th century",
+          "keywords": "清 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-038.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "39",
+          "title": "A group of yellow-ground famille-rose 'longevity' wares, Late 19th / early 20th century",
+          "keywords": "粉彩",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-039.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "40",
+          "title": "A large famille-rose 'Cleaning the paulownia tree' dish, Republic period",
+          "keywords": "粉彩 · 民国 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-040.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "41",
+          "title": "A famille-rose 'floral' cup, cover and stand, Republic period, dated to the 27th year, corresponding to 1938",
+          "keywords": "粉彩 · 民国 · 杯",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-041.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "42",
+          "title": "A famille rose 'cricket' snuff bottle, Mark and period of Daoguang",
+          "keywords": "粉彩 · 道光",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-042.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "57",
+          "title": "A pair of pink Beijing glass 'magpies and prunus' bowls, Qing dynasty, 19th century",
+          "keywords": "清 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-057.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "81",
+          "title": "A 'Yaozhou' celadon-glazed bowl, Northern Song dynasty",
+          "keywords": "北宋 · 青釉 · 耀州 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-081.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "82",
+          "title": "A small 'Jun' blue-glazed dish, Northern Song dynasty",
+          "keywords": "北宋 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 5000,
+            "high": 7000,
+            "text": "估价 USD 5,000–7,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-082.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "83",
+          "title": "Three molded 'Longquan' celadon-glazed 'twin fish' dishes, Southern Song dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-083.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "84",
+          "title": "A group of eight dishes, Song / Yuan dynasty",
+          "keywords": "元 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 300,
+            "high": 500,
+            "text": "估价 USD 300–500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-084.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "85",
+          "title": "A group of four 'Longquan' celadon-glazed wares, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-085.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "86",
+          "title": "Three small 'Longquan' celadon-glazed bird feeders, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 500,
+            "high": 700,
+            "text": "估价 USD 500–700"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-086.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "87",
+          "title": "A group of twenty-two 'Longquan' celadon-glazed jarlets, Southern Song / Yuan dynasty",
+          "keywords": "南宋 · 龙泉 · 青釉 · 元 · 小罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-087.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "88",
+          "title": "A 'Xing'-type white-glazed shallow dish, Tang dynasty / Five Dynasties",
+          "keywords": "唐 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-088.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "89",
+          "title": "A 'Xing'-type white-glazed shallow dish, Tang dynasty / Five Dynasties",
+          "keywords": "唐 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-089.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "90",
+          "title": "A 'Xing'-type white-glazed shallow dish, Tang dynasty / Five Dynasties",
+          "keywords": "唐 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-090.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "91",
+          "title": "A 'Xing'-type white-glazed dish, Tang dynasty",
+          "keywords": "唐 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-091.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "92",
+          "title": "A Qingbai handled jar, Southern Song dynasty",
+          "keywords": "南宋 · 青白 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-092.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "93",
+          "title": "A small carved Qingbai conical bowl, Southern Song dynasty",
+          "keywords": "南宋 · 青白 · 碗",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 300,
+            "high": 500,
+            "text": "估价 USD 300–500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-093.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "94",
+          "title": "A 'Yue' celadon-glazed model of an animal pen, Western Jin dynasty",
+          "keywords": "青釉",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 3000,
+            "high": 5000,
+            "text": "估价 USD 3,000–5,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-094.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "95",
+          "title": "An olive-glazed stoneware handled jar (Hu), Western Han dynasty",
+          "keywords": "汉 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-095.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "96",
+          "title": "An impressed pottery jar, Han dynasty",
+          "keywords": "汉 · 罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-096.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "97",
+          "title": "A green and amber-glazed pottery hu-form vase, Han dynasty",
+          "keywords": "汉 · 瓶",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-097.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "98",
+          "title": "A green-glazed pottery brush pot, Ming dynasty",
+          "keywords": "明",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 600,
+            "high": 800,
+            "text": "估价 USD 600–800"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-098.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "99",
+          "title": "A large 'Martaban'-type brown-glazed jar, China or Southeast Asia, 17th / 18th century",
+          "keywords": "罐",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-099.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "100",
+          "title": "An inlaid celadon-glazed lobed 'chrysanthemum' cup and stand, Korea, Goryeo dynasty",
+          "keywords": "青釉 · 杯",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-100.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "101",
+          "title": "A Gennai ware sancai-glazed 'Shoulao' square dish, Edo period, 18th / 19th century",
+          "keywords": "三彩 · 盘",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-101.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "102",
+          "title": "A gray pottery model of a farmhouse, Han dynasty",
+          "keywords": "汉",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-102.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "103",
+          "title": "A green-glazed pottery figure of a dog, Eastern Han dynasty",
+          "keywords": "汉 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-103.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "104",
+          "title": "A painted pottery horse head, Han dynasty",
+          "keywords": "汉",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 300,
+            "high": 500,
+            "text": "估价 USD 300–500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-104.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "105",
+          "title": "A painted pottery figure of a kneeling court lady, Han dynasty",
+          "keywords": "汉 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 800,
+            "high": 1200,
+            "text": "估价 USD 800–1,200"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-105.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "106",
+          "title": "Two grey painted pottery figures of a boy and a girl, Western Han dynasty",
+          "keywords": "汉 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-106.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "107",
+          "title": "A painted pottery figure of a warrior, Northern Qi dynasty",
+          "keywords": "俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-107.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "108",
+          "title": "A painted pottery figure of a lokapala, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-108.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "109",
+          "title": "A large sancai-glazed pottery figure of a foreign groom, Tang dynasty",
+          "keywords": "三彩 · 唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-109.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "110",
+          "title": "Two painted pottery figures of court ladies, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-110.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "111",
+          "title": "A painted pottery figure of a court lady, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 5000,
+            "high": 7000,
+            "text": "估价 USD 5,000–7,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-111.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "112",
+          "title": "A pair of painted pottery figures of court ladies, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 USD 4,000–6,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-112.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "113",
+          "title": "A large gilt-decorated and painted pottery figure of a camel, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 8000,
+            "high": 12000,
+            "text": "估价 USD 8,000–12,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-113.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "114",
+          "title": "A painted pottery figure of a camel, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-114.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "115",
+          "title": "A group of three small painted pottery equestrian figures, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 8000,
+            "high": 12000,
+            "text": "估价 USD 8,000–12,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-115.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "116",
+          "title": "A pair of painted pottery mounted equestrian figures, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 10000,
+            "high": 15000,
+            "text": "估价 USD 10,000–15,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-116.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "117",
+          "title": "A painted pottery figure of an equestrian, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1500,
+            "high": 2500,
+            "text": "估价 USD 1,500–2,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-117.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "118",
+          "title": "Two painted pottery figures of horses, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-118.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "119",
+          "title": "Three painted pottery figures of horses, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-119.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "120",
+          "title": "A painted gray pottery figure of an ox, Eastern Wei dynasty",
+          "keywords": "俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-120.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "121",
+          "title": "A pair of painted pottery figures of oxen, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-121.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "122",
+          "title": "A painted pottery figure of a foreign groom, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-122.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "123",
+          "title": "A straw-glazed pottery figure of a court lady, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1000,
+            "high": 1500,
+            "text": "估价 USD 1,000–1,500"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-123.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "124",
+          "title": "A painted pottery figure of a solider or guardian, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1500,
+            "high": 2000,
+            "text": "估价 USD 1,500–2,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-124.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "125",
+          "title": "A sancai-glazed figure of a foreign groom, Tang dynasty",
+          "keywords": "三彩 · 唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-125.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "126",
+          "title": "A painted pottery figure of a dwarf, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-126.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "127",
+          "title": "A straw-glazed pottery figure of a dwarf, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 USD 2,000–3,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-127.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "128",
+          "title": "A painted pottery figure of an earth spirit, Tang dynasty",
+          "keywords": "唐 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 1500,
+            "high": 2000,
+            "text": "估价 USD 1,500–2,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-128.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "129",
+          "title": "A set of twelve sancai-glazed 'Zodiac' figures, Ming dynasty",
+          "keywords": "三彩 · 明 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 8000,
+            "high": 12000,
+            "text": "估价 USD 8,000–12,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-129.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "130",
+          "title": "A group of twelve painted pottery 'Zodiac' figures and a figure of an official, Ming dynasty",
+          "keywords": "明 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-130.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "131",
+          "title": "A group of ten painted gray pottery figures of attendants, Ming dynasty",
+          "keywords": "明 · 俑",
+          "period": "",
+          "price": {
+            "kind": "estimate",
+            "currency": "USD",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 USD 6,000–8,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/china-5000-years-3",
+          "image": "images/2026-12-01/sothebys-1/lot-131.jpg",
+          "imageNote": ""
+        }
+      ]
+    },
+    {
+      "id": "nagel-2",
+      "houseId": "nagel",
+      "status": "upcoming",
+      "title": "Asian Art Online IV（ZA43）",
+      "whenShanghai": "官网写 2026-11-30 起可出价；结标约 2026-12-10 17:00（按专场页 “endet um 10:00 Uhr / ends at 10:00 AM” 以 CET 折算；开拍当日钟点官网未写）。今日英文拍卖历另写 Ends on 10.12.2026, from 9.00 a.m.，与专场页 10:00 不一致，见备注。",
+      "whenLocal": "2026-11-30 至 2026-12-10。德文专场页：endet um 10:00 Uhr；英文专场页：November 30, 2026 – December 10, 2026, ends at 10:00 AM。页面未标明时区，Nagel 总部斯图加特，按 CET 理解则为 10:00 CET。今日英文拍卖历卡片另写 Ends on 10.12.2026, from 9.00 a.m.。开拍日具体钟点未公布。预展 12/5–7 10:00–17:00。",
+      "city": "斯图加特 / 线上（Timed Auction）",
+      "summary": "亚洲艺术线上定时拍卖（Asian Art Online IV）；是否以中国瓷器为主待图录核实",
+      "period": "",
+      "lotSpan": "图录尚未在官网专场页或 onlineonly 即将拍卖页列出，件数未核",
+      "url": "https://www.auction.de/en/za43-asian-art-online-iv/",
+      "houseUrl": "https://www.auction.de/",
+      "note": "2026-12-01 复核：今日已是官网所写开拍窗口的第二日，但英文专场页仍写 “Registrations will be accepted once the timed auction begins”，图录仍未在专场页或 onlineonly 即将页列出，故仍不能改标为进行中，维持即将举行。专场页结标钟点仍为 ends at 10:00 AM / endet um 10:00 Uhr；今日英/德文拍卖历可见 “Ends on 10.12.2026, from 9.00 a.m.”，与专场页 10:00 有出入，表中主时间仍以专场页 10:00 CET 折算，并在此注明差异。开拍当日钟点仍未公布。采集时上海为 12/1 上午（对应约 12/1 01:00 CET）。亚洲综合线上场，非已确认的纯瓷器专场。预展仍为 12/5–7 10:00–17:00。",
+      "price": {
+        "kind": "unverified",
+        "text": "图录未上线，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/nagel-2/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "lempertz-3",
+      "houseId": "lempertz",
+      "status": "upcoming",
+      "title": "Asian Arts Online（Auction 1308）",
+      "whenShanghai": "2026-12-01 17:00 起可出价；结标自 2026-12-14 20:00 起逐件错峰（30秒间隔，可延时），最迟约 2026-12-15 00:00（以官网为准）",
+      "whenLocal": "2026-12-01 10:00 CET 起；2026-12-14 13:00 CET 起逐件结标（30秒间隔；不足两分钟有新有效出价则延长两分钟，可再延）；全部拍品不迟于 2026-12-14 17:00 CET 结标（Europe/Cologne；部门页 Timed Auction，官文 All times are CET）",
+      "city": "科隆 / 线上",
+      "summary": "亚洲艺术线上场（Asian Arts Online）；是否以中国瓷器为主待图录核实",
+      "period": "",
+      "lotSpan": "图录尚未公布（今日部门页仍写 Coming soon...；猜测专场 URL 仍 404）",
+      "url": "https://www.lempertz.com/en/asian-art.html",
+      "houseUrl": "https://www.lempertz.com/en/asian-art.html",
+      "note": "2026-12-01 复核：部门页仍写 Online bidding opens on 1 December 2026 at 10:00 a.m.；页眉日期为 Tuesday 01.12.2026, 10:00 am – Monday 14.12.2026, 05:00 pm。官文：14 December 自 1:00 p.m. CET 起隔 30 秒逐件结标（不足两分钟有新有效出价则延长两分钟，可再延），全部不迟于 5:00 p.m. CET。采集时上海为 12/1 上午（对应约 01:00 CET），尚未到 10:00 CET 开拍时刻，故仍为即将举行。图录仍 Coming soon...，未见起拍价/估价。无独立专场直链（https://www.lempertz.com/en/catalogues/online-catalogues/1308-asian-arts-online.html 今日仍 404），链接用部门页。亚洲工艺综合线上场，非已确认的纯瓷器专场。页面内 schema.org 曾写 endDate 为 2026-12-01T14:00:00+01:00，与页眉及正文不符，不以该结构化数据为准。",
+      "price": {
+        "kind": "unverified",
+        "text": "图录未上线，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "nagel-4",
+      "houseId": "nagel",
+      "status": "upcoming",
+      "title": "Asian Art Online V（ZA44）",
+      "whenShanghai": "官网写 2026-12-01 起可出价；结标约 2026-12-11 17:00（按专场页 “ends at 10:00 AM” 以 CET 折算；开拍当日钟点官网未写）。今日英文拍卖历另写 Ends on 11.12.2026, from 9.00 a.m.，与专场页 10:00 不一致，见备注。",
+      "whenLocal": "2026-12-01 至 2026-12-11。英文专场页：December 1st, 2026 – December 11th, 2026, ends at 10:00 AM。页面未标明时区，Nagel 总部斯图加特，按 CET 理解则为 10:00 CET。今日英文拍卖历卡片另写 Ends on 11.12.2026, from 9.00 a.m.。开拍日具体钟点未公布。预展 12/5–7 10:00–17:00。",
+      "city": "斯图加特 / 线上（Timed Auction）",
+      "summary": "亚洲艺术线上定时拍卖（Asian Art Online V）；是否以中国瓷器为主待图录核实",
+      "period": "",
+      "lotSpan": "图录尚未在官网专场页或 onlineonly 即将拍卖页列出，件数未核",
+      "url": "https://www.auction.de/en/za44-asian-art-online-v/",
+      "houseUrl": "https://www.auction.de/",
+      "note": "2026-12-01 复核：今日已是官网所写开拍日，但英文专场页仍写 “Registrations will be accepted once the timed auction begins”，图录仍未见，故不能改标为进行中，维持即将举行。专场页结标钟点仍为 ends at 10:00 AM；今日拍卖历写 Ends on 11.12.2026, from 9.00 a.m.，与专场页 10:00 有出入，表中主时间仍以专场页 10:00 CET 折算。开拍当日钟点仍未公布。采集时上海为 12/1 上午（约 01:00 CET）。亚洲综合线上场，非已确认的纯瓷器专场。预展仍为 12/5–7。",
+      "price": {
+        "kind": "unverified",
+        "text": "图录未上线，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/nagel-4/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "sothebys-5",
+      "houseId": "sothebys",
+      "status": "upcoming",
+      "title": "Asian Art / 5000 Years",
+      "whenShanghai": "2026-12-03 18:00 起可出价；结标约 2026-12-15 19:00 起（逐件错峰，以官网为准）",
+      "whenLocal": "2026-12-03 11:00 CET 起可出价（acceptsBids 2026-12-03T10:00Z）；starts to close 2026-12-15 12:00 CET / 2026-12-15T11:00Z（Europe/Paris）",
+      "city": "巴黎 / 线上",
+      "summary": "亚洲艺术线上场（中国与日本等）；2026-12-01 专场页仍未见逐件图录",
+      "period": "",
+      "lotSpan": "图录尚未公布（官网/GraphQL totalLotCount=0，与11/30同；专场页仍为 View 0 results）",
+      "url": "https://www.sothebys.com/en/buy/auction/2026/asian-art-5000-years-pf2697",
+      "houseUrl": "https://www.sothebys.com/en/departments/chinese-works-of-art",
+      "note": "2026-12-01 GraphQL 复核：state 仍为 Published，totalCount=0；acceptsBids 2026-12-03T10:00Z（11:00 CET / 上海 18:00），startsToClose 2026-12-15T11:00Z（12:00 CET / 上海 19:00）未变。专场页仍写 3–15 December 2026 • Paris。未见起拍价/估价。",
+      "price": {
+        "kind": "unverified",
+        "text": "未公开起拍价；图录未上线，未见估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/sothebys-5/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "aguttes-6",
+      "houseId": "aguttes",
+      "status": "upcoming",
+      "title": "Arts d'Asie",
+      "whenShanghai": "2026-12-04 20:30（按今日官网专场页 13:30 CET；见备注中的时刻歧义）",
+      "whenLocal": "官网专场页：2026-12-04 13:30 CET，Aguttes Neuilly；同时官方新闻稿仍写 Friday, December 4, at 2:30 p.m.（即14:30）。预展（专场页）：12/2–3 10:00–17:30，12/4 10:00–12:00。新闻稿预展作 12/2–3 10:00–13:00 及 14:00–18:00，12/4 10:00–13:00，亦不一致。",
+      "city": "讷伊（Neuilly-sur-Seine，164 bis avenue Charles de Gaulle）",
+      "summary": "亚洲艺术综合场（含越南及中国工艺）；主推乾隆海棠式洋彩红地轧道瓶（故宫博物院台北有成对传世器，纪年约乾隆六年/1741）",
+      "period": "清乾隆等",
+      "lotSpan": "专场页显示 158 件（1 à 24 entrées sur 158）；乾隆洋彩瓶拍品号今日仍未从目录列表稳定读到",
+      "url": "https://www.aguttes.com/catalogue/arts-dasie-a30c46ac-42da-4a41-81ec-9b424b630084",
+      "houseUrl": "https://www.aguttes.com/",
+      "note": "2026-12-01 复核：官网专场页仍写 4 décembre 2026 à 13:30（158 件）。官方新闻稿今日未见 13:30，但仍写 “Friday, December 4, at 2:30 p.m.”，与专场页 13:30 的时刻歧义仍在。表中拍卖时间仍按专场页 13:30 CET 填写并在此注明。乾隆洋彩瓶估价仍为 EUR 100,000–150,000；拍品号今日在已打开的 1–24 号中仍未读到。价格为估价非起拍价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 100000,
+        "high": 150000,
+        "text": "乾隆洋彩海棠式瓶估价 EUR 100,000–150,000（Aguttes 官方新闻稿 2026-11-30 复核）；目录首页可见其他中国瓷估价多约 EUR 80–5,000 量级"
+      },
+      "cover": "images/2026-12-01/aguttes-6/cover.jpg",
+      "lots": [
+        {
+          "lot": "",
+          "title": "乾隆海棠式洋彩红地轧道瓶（与台北故宫传世器成对；新闻稿称故宫器纪年乾隆六年/1741）",
+          "keywords": "清乾隆",
+          "period": "清乾隆",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 100000,
+            "high": 150000,
+            "text": "估价 EUR 100,000–150,000"
+          },
+          "url": "https://www.aguttes.com/en/actualite/vase-imperial-qianlong-decouverte-vente-encheres",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "bonhams-7",
+      "houseId": "bonhams",
+      "status": "upcoming",
+      "title": "Asian Art Online（巴黎线上）",
+      "whenShanghai": "2026-12-04 19:00 起可出价；结标约 2026-12-11 19:00（以官网为准）",
+      "whenLocal": "2026-12-04 12:00 CET 起至 2026-12-11 12:00 CET（accepts/end 均为 11:00Z；Europe/Paris）；预展巴黎 Avenue Hoche 12/5–9",
+      "city": "巴黎 / 线上（Avenue Hoche）",
+      "summary": "巴黎亚洲艺术季线上配套场，含中国陶瓷（汉绿釉、宋元釉陶、康熙五彩、道光粉彩等）及印度喜马拉雅、家具等",
+      "period": "汉–清及亚洲其他地区",
+      "lotSpan": "共128件（官网 lots available / 列表已核，拍品号 201–328，与11/29一致）",
+      "url": "https://www.bonhams.com/auction/31820/asian-art-online/",
+      "houseUrl": "https://www.bonhams.com/department/ORI-CHI/chinese-ceramics-and-works-of-art/",
+      "note": "2026-12-01 复核：仍为 128 件（拍品号 201–328），估价区间仍约 EUR 200–8,000；Lot 227/302/303 估价未变。官网上线时刻仍为 2026-12-04T11:00:00+00:00 CET（12:00 CET / 上海 19:00）起，结标 2026-12-11T11:00:00+00:00 CET（12:00 CET / 上海 19:00）。价格均为公开估价非起拍价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 200,
+        "high": 8000,
+        "text": "全场约 EUR 200–8,000；瓷器例：Lot 302 康熙款五彩杯 EUR 6,000–8,000；Lot 227 汉绿釉瓶一对 EUR 6,000–8,000（均为估价）"
+      },
+      "cover": "images/2026-12-01/bonhams-7/cover.jpg",
+      "lots": [
+        {
+          "lot": "302",
+          "title": "五彩杯（款识，可能为康熙）",
+          "keywords": "清康熙（款，官网作 probably Kangxi）",
+          "period": "清康熙（款，官网作 probably Kangxi）",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 EUR 6,000–8,000"
+          },
+          "url": "https://www.bonhams.com/auction/31820/lot/302/coupe-en-porcelaine-de-la-famille-verte-marque-et-probablement-epoque-kangxi-1662-1722/",
+          "image": "images/2026-12-01/bonhams-7/lot-302.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "303",
+          "title": "粉彩碗一对（道光款）",
+          "keywords": "清道光",
+          "period": "清道光",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 1500,
+            "high": 2000,
+            "text": "估价 EUR 1,500–2,000"
+          },
+          "url": "https://www.bonhams.com/auction/31820/lot/303/paire-de-bols-en-porcelaine-de-la-famille-rose-marques-et-epoque-daoguang-1821-1850-2/",
+          "image": "images/2026-12-01/bonhams-7/lot-303.jpg",
+          "imageNote": ""
+        }
+      ]
+    },
+    {
+      "id": "elmridge-8",
+      "houseId": "elmridge",
+      "status": "upcoming",
+      "title": "Fine Asian Antiques & Asian Art Sale",
+      "whenShanghai": "2026-12-05（美国纽约；具体钟点今日未能从目录页核到）",
+      "whenLocal": "Dec 5, 2026（NY, USA；钟点以平台为准，本次目录页未完整打开）",
+      "city": "纽约州 / 线上（经 LiveAuctioneers）",
+      "summary": "亚洲古董与艺术品场，检索摘要可见青花、粉彩、茶叶末及雍正款斗彩等中国瓷",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开，拍品号未核",
+      "url": "https://www.liveauctioneers.com/catalog/438918_fine-asian-antiques-and-asian-art-sale/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，未能核时钟点或逐件。日期仍仅能按平台公开目录标题保留（Dec 5, 2026，与11/29一致）。中小行，品质需自辨；非已确认的纯瓷器专场。今日未能复核目录本身。",
+      "price": {
+        "kind": "unverified",
+        "text": "目录页未完整打开，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/elmridge-8/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "ueluxe-9",
+      "houseId": "ueluxe",
+      "status": "upcoming",
+      "title": "Chinese Antiques (Furniture & Fine Arts)",
+      "whenShanghai": "2026-12-07（美国怀俄明；具体钟点今日未能从目录页核到）",
+      "whenLocal": "Dec 7, 2026（WY, USA；钟点以平台为准，本次目录页未完整打开）",
+      "city": "怀俄明 / 线上（经 LiveAuctioneers）",
+      "summary": "中国古董家具与工艺场，检索摘要可见粉彩及风景瓷等",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开，拍品号未核",
+      "url": "https://www.liveauctioneers.com/catalog/437369_chinese-antiques-furniture-and-fine-arts/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，未能核时钟点或逐件。日期仍仅能按平台公开目录标题保留（Dec 7, 2026，与11/29一致）。中小行，品质需自辨。今日未能复核目录本身。",
+      "price": {
+        "kind": "unverified",
+        "text": "目录页未完整打开，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/ueluxe-9/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "bonhams-10",
+      "houseId": "bonhams",
+      "status": "upcoming",
+      "title": "Crosscurrents: Asian Works of Art and Paintings Online",
+      "whenShanghai": "2026-12-08 01:00 起可出价；结标约 2026-12-17 01:00（以官网为准）",
+      "whenLocal": "2026-12-07 09:00 PST 起至 2026-12-16 09:00 PST（start/end 均为 17:00Z；America/Los_Angeles）",
+      "city": "洛杉矶 / 线上",
+      "summary": "亚洲工艺与绘画线上场；相关部门含中国陶瓷与工艺",
+      "period": "",
+      "lotSpan": "图录尚未公布（官网仍写 Coming soon / This auction has not been published）",
+      "url": "https://www.bonhams.com/auction/32175/crosscurrents-asian-works-of-art-and-paintings-online/",
+      "houseUrl": "https://www.bonhams.com/department/ORI-CHI/chinese-ceramics-and-works-of-art/",
+      "note": "2026-12-01 复核：专场页仍写 Coming soon / This auction has not been published. number_of_lots=0。官方时刻仍为 7–16 December 2026 starting at 09:00 PST（start 2026-12-07T17:00:00+00:00 PST，end 2026-12-16T17:00:00+00:00 PST）。图录未出，未见起拍价/估价。",
+      "price": {
+        "kind": "unverified",
+        "text": "图录未发布，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "nagel-11",
+      "houseId": "nagel",
+      "status": "upcoming",
+      "title": "Fine Asian Art – China II 等（Auction 850）",
+      "whenShanghai": "2026-12-08 16:30 起（中国段 / Day 1）；Day 2 为 2026-12-09 17:00（东南亚/日本/韩国段，以官网为准）",
+      "whenLocal": "Day 1：2026-12-08 09:30 CET Stuttgart（China II 图录：Lot 1–464 | 09:30 Uhr；onlineonly 写 Fine Asian Art - Day 1 Tuesday, December 8, 2026 9.30 AM CET）；Day 2：2026-12-09 10:00 CET（官网拍卖历：Southeast Asia | Japan | Korea；onlineonly 写 Day 2 10.00 AM CET）。预展 12/5–7 10–17 Uhr",
+      "city": "斯图加特",
+      "summary": "中国工艺专场段，含乾隆款松石绿地粉彩（仿掐丝珐琅效果）龙耳大瓶等",
+      "period": "以明清官窑及高古为主",
+      "lotSpan": "China II 图录 Lot 1–464（今日重下官方 PDF 核 Lot 374；专场页写 Auktionsdatum 08.12.2026、Uhrzeit 09:30 Uhr、Losnummern 1–464）",
+      "url": "https://www.auction.de/en/850-fine-asian-art-highlights/",
+      "houseUrl": "https://www.auction.de/",
+      "note": "2026-12-01 复核：China 专场页仍为 08.12.2026 09:30 Uhr，Lot 1–464；拍卖历仍列 Day 2 为 09.12.2026（Southeast Asia | Japan | Korea）。Day 2 钟点今日拍卖历卡片未再写出具体时刻，表中 10:00 CET 沿用此前 onlineonly/拍卖历已公布的 10.00 AM CET，并以官网为准。今日重新下载官方 PDF https://www.auction.de/download/850_China_2.pdf，Lot 374 仍为 € 100000,-/150000,-。Day 2 为东南亚/日本/韩国段，不是中国段。预展仍 12/5–7 10–17 Uhr。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 100000,
+        "high": 150000,
+        "text": "Lot 374 乾隆款松石绿地粉彩龙耳大瓶（高51 cm）估价 EUR 100,000–150,000（China II PDF：€ 100000,-/150000,-）"
+      },
+      "cover": "images/2026-12-01/nagel-11/cover.jpg",
+      "lots": [
+        {
+          "lot": "374",
+          "title": "乾隆款松石绿地粉彩（仿掐丝珐琅效果）龙耳大瓶，高51 cm",
+          "keywords": "清乾隆款",
+          "period": "清乾隆款",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 100000,
+            "high": 150000,
+            "text": "估价 EUR 100,000–150,000"
+          },
+          "url": "https://www.auction.de/download/850_China_2.pdf",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "koller-12",
+      "houseId": "koller",
+      "status": "upcoming",
+      "title": "Asian Art: Himalaya, China (A219AS)",
+      "whenShanghai": "2026-12-08 18:00",
+      "whenLocal": "2026-12-08 11:00 CET（Europe/Zurich）；Invaluable 交叉页写 December 8, 2026 at 11:00 AM CET",
+      "city": "苏黎世",
+      "summary": "喜马拉雅与中国亚洲艺术场，预期含中国瓷器",
+      "period": "",
+      "lotSpan": "Invaluable 目录写 113 items（2026-11-30 交叉再核）；官方专场页今日仍仅返回约 2.4 KB 短页面，未能从官网完整抓取逐件",
+      "url": "https://www.kollerauktionen.ch/en/zuerich/a219as/asian-art_-himalaya_-china-2/",
+      "houseUrl": "https://www.kollerauktionen.ch/en/zuerich/a219as/asian-art_-himalaya_-china-2/",
+      "note": "2026-12-01 复核：官方专场/日历页仍约 2.4 KB（反爬）。Invaluable 仍写 113 items，December 8, 10:00 AM UTC（11:00 CET）。今日未完整逐件抓取中国瓷器。价格如有则以估价标明，不编造。另有 Asian Art online only（ibid162）抽查为日本浮世绘，不以中国瓷器专场列入。",
+      "price": {
+        "kind": "unverified",
+        "text": "官方页今日反爬，未见起拍价；Invaluable 已给出部分估价（今日解析到首页 48 件均为喜马拉雅铜造像等，未见中国瓷器）",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "tessier-13",
+      "houseId": "tessier",
+      "status": "upcoming",
+      "title": "Arts d'Asie",
+      "whenShanghai": "2026-12-08 21:00",
+      "whenLocal": "2026-12-08 14:00 CET（专场页：mardi 08 décembre 2026 14:00 / MARDI 8 DÉCEMBRE 2026 à 14h）",
+      "city": "巴黎 Drouot 15厅",
+      "summary": "亚洲艺术专场",
+      "period": "",
+      "lotSpan": "官方专场页未见完整逐件价",
+      "url": "https://www.tessier-sarrou.com/vente/182134-arts-dasie",
+      "houseUrl": "https://www.tessier-sarrou.com/specialite/art-asie",
+      "note": "2026-12-01 复核：官方专场页仍写 mardi 08 décembre 2026 14:00。无逐件价。未见起拍价/估价。",
+      "price": {
+        "kind": "unverified",
+        "text": "官方专场页未见起拍价/逐件估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "sothebys-14",
+      "houseId": "sothebys",
+      "status": "upcoming",
+      "title": "Treasures | London（含中国瓷器精品）",
+      "whenShanghai": "2026-12-09 00:00",
+      "whenLocal": "2026-12-08 16:00 GMT（goesLive 2026-12-08T16:00Z；Europe/London）",
+      "city": "伦敦",
+      "summary": "雍正粉彩八方盖瓶一对；康熙五彩纹章盖瓶一对等",
+      "period": "清康熙 / 雍正等",
+      "lotSpan": "全场25件（与11/29一致）；中国瓷器主推为 Lot 4、Lot 7（GraphQL 2026-11-30 再核）",
+      "url": "https://www.sothebys.com/en/buy/auction/2026/treasures-london-l26303",
+      "houseUrl": "https://www.sothebys.com/en/departments/chinese-works-of-art",
+      "note": "2026-12-01 GraphQL 复核：state 仍为 Published，25 件未变；goesLive 2026-12-08T16:00Z = 16:00 GMT = 上海 12/9 00:00；acceptsBids 仍为 2026-12-01T16:00Z（今日 24:00 上海，采集时尚未开始）。Lot 4 估价仍 GBP 100,000–150,000，Lot 7 仍 GBP 80,000–120,000。价格为估价非起拍价。此为 Treasures 综合场，不是纯瓷器专场。",
+      "price": {
+        "kind": "estimate",
+        "currency": "GBP",
+        "low": 80000,
+        "high": 120000,
+        "text": "Lot 7 粉彩八方盖瓶 GBP 80,000–120,000；Lot 4 五彩纹章盖瓶 GBP 100,000–150,000（估价，GraphQL 复核无变更）"
+      },
+      "cover": "images/2026-12-01/sothebys-14/lot-007.jpg",
+      "lots": [
+        {
+          "lot": "7",
+          "title": "A pair of famille-rose octagonal baluster jars and covers",
+          "keywords": "清雍正",
+          "period": "清雍正",
+          "price": {
+            "kind": "estimate",
+            "currency": "GBP",
+            "low": 80000,
+            "high": 120000,
+            "text": "估价 GBP 80,000–120,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/treasures-london-l26303/a-pair-of-famille-rose-octagonal-baluster-jars-and",
+          "image": "images/2026-12-01/sothebys-14/lot-007.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "4",
+          "title": "A pair of famille-verte ‘Teles da Silva’ armorial vases and covers",
+          "keywords": "清康熙约1700–1720",
+          "period": "清康熙约1700–1720",
+          "price": {
+            "kind": "estimate",
+            "currency": "GBP",
+            "low": 100000,
+            "high": 150000,
+            "text": "估价 GBP 100,000–150,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/treasures-london-l26303/a-pair-of-famille-verte-teles-da-silva-armorial",
+          "image": "images/2026-12-01/sothebys-14/lot-004.jpg",
+          "imageNote": ""
+        }
+      ]
+    },
+    {
+      "id": "liveauctioneers-15",
+      "houseId": "liveauctioneers",
+      "status": "upcoming",
+      "title": "Asian Dynasties: Timeless Antiquities & Jewels",
+      "whenShanghai": "2026-12-09（美国加州；具体钟点今日未能从目录页核到）",
+      "whenLocal": "Dec 9, 2026（CA, USA；钟点以平台为准，本次目录页未完整打开）",
+      "city": "加州 / 线上（经 LiveAuctioneers）",
+      "summary": "亚洲古董与珠宝综合场；检索摘要称含青花、粉彩、青瓷等中国瓷，但未打开目录，不能逐件确认",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开，拍品号未核",
+      "url": "https://www.liveauctioneers.com/catalog/440001_asian-dynasties-timeless-antiquities-and-jewels/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，平台公开目录标题日期与11/29一致（Dec 9, 2026）。无逐件核验。中小行，品质需自辨；非已确认的纯瓷器专场。今日未能复核目录本身。",
+      "price": {
+        "kind": "unverified",
+        "text": "目录页未完整打开，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/liveauctioneers-15/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "christies-16",
+      "houseId": "christies",
+      "status": "upcoming",
+      "title": "Art d'Asie",
+      "whenShanghai": "2026-12-09 17:00",
+      "whenLocal": "2026-12-09 10:00 CET（Europe/Paris），Lots 1–111（专场页 sessions：09 Dec 10:00 AM CET）",
+      "city": "巴黎 Avenue Matignon（9 Avenue Matignon）",
+      "summary": "巴黎亚洲艺术综合场：中国书画、高古与明清瓷器、漆器、玉器及日本、喜马拉雅等",
+      "period": "唐–清及亚洲其他地区",
+      "lotSpan": "官方专场页 Browse lots / total_hits_filtered 仍为 111 件；今日从官方 HTML 解析到第一页 Lot 1–84，Lot 85–111 未能取得（lotsearch API 今日 HTTP 503）",
+      "url": "https://www.christies.com/auction/auction-24619-par",
+      "houseUrl": "https://www.christies.com/en/departments/chinese-ceramics-and-works-of-art",
+      "note": "2026-12-01 复核：官网过滤总数仍为 111 件；lotsearch API 今日仍 HTTP 503，仅从专场 HTML 解析到 Lot 1–84（与 11/30 一致）。Lot 59 估价仍 EUR 60,000–80,000，Lot 58 仍 EUR 30,000–50,000，Lot 56 仍 EUR 40,000–60,000。开拍仍为 2026-12-09T09:00Z = 10:00 CET = 上海 17:00。价格为估价非起拍价。Lot 85–111 今日未能打开，不编造。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 30000,
+        "high": 50000,
+        "text": "例：Lot 58 乾隆款青花缠枝莲八吉祥壶 EUR 30,000–50,000；Lot 59 道光款松石绿地粉彩象耳大瓶 EUR 60,000–80,000；Lot 56 雍正粉彩盖罐一对 EUR 40,000–60,000（均为估价；Lot 1–84 内已再核）"
+      },
+      "cover": "images/2026-12-01/christies-16/cover.jpg",
+      "lots": [
+        {
+          "lot": "58",
+          "title": "乾隆仿古款青花缠枝莲八吉祥瓶（壶/hu）",
+          "keywords": "清乾隆款",
+          "period": "清乾隆款",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 30000,
+            "high": 50000,
+            "text": "估价 EUR 30,000–50,000"
+          },
+          "url": "https://www.christies.com/en/lot/lot-6623028",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "59",
+          "title": "道光松石绿地粉彩象耳大瓶（官方短标题为松石蓝地粉彩瓶；专场介绍明确 elephant-head handles）",
+          "keywords": "清道光款识",
+          "period": "清道光款识",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 60000,
+            "high": 80000,
+            "text": "估价 EUR 60,000–80,000"
+          },
+          "url": "https://www.christies.com/en/lot/lot-6623029",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "56",
+          "title": "雍正粉彩盖罐一对",
+          "keywords": "清雍正",
+          "period": "清雍正",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 40000,
+            "high": 60000,
+            "text": "估价 EUR 40,000–60,000"
+          },
+          "url": "https://www.christies.com/en/lot/lot-6623026",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "artcurial-17",
+      "houseId": "artcurial",
+      "status": "upcoming",
+      "title": "Asian Art",
+      "whenShanghai": "2026-12-09 21:30",
+      "whenLocal": "2026-12-09 14:30 CET（Invaluable：December 9, 2026 at 2:30 PM CET • Paris；标题亦写 1:30 PM UTC，与 CET+1 一致）",
+      "city": "巴黎（7, rond-point des Champs-Élysées）",
+      "summary": "亚洲艺术综合场，含青白、龙泉、青花、五彩、粉彩等中国瓷",
+      "period": "宋–清等",
+      "lotSpan": "Invaluable 目录写 301 items；瓷器多集中在前列（Lot 1–30 等）；今日解析到首页 48 件",
+      "url": "https://www.invaluable.com/catalog/eab46yi3pe",
+      "houseUrl": "https://www.artcurial.com/en/specialties/asian-art",
+      "note": "2026-12-01 复核：Invaluable 目录仍写 301 items，December 9, 2026 at 2:30 PM CET（13:30 UTC）。Lot 7 估价仍 EUR 4,000–6,000。官网专科日历页今日 404，交叉核以 Invaluable https://www.invaluable.com/catalog/eab46yi3pe 为准。价格为估价非起拍价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 80,
+        "high": 6000,
+        "text": "已见瓷器估价约 EUR 80–6,000（低端组货至龙泉盘等）；例：Lot 7 龙泉青釉盘三件 EUR 4,000–6,000（估价）"
+      },
+      "cover": "images/2026-12-01/artcurial-17/cover.jpg",
+      "lots": [
+        {
+          "lot": "7",
+          "title": "龙泉青釉双鱼纹盘三件",
+          "keywords": "13/14世纪",
+          "period": "13/14世纪",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 EUR 4,000–6,000"
+          },
+          "url": "https://www.invaluable.com/catalog/eab46yi3pe",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "1",
+          "title": "青白褐斑瓷器一组（葫芦执壶等）",
+          "keywords": "14世纪",
+          "period": "14世纪",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 1500,
+            "high": 2000,
+            "text": "估价 EUR 1,500–2,000"
+          },
+          "url": "https://www.invaluable.com/catalog/eab46yi3pe",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "22",
+          "title": "康熙青花盖罐（瑞兽耳）",
+          "keywords": "清康熙",
+          "period": "清康熙",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 1500,
+            "high": 2000,
+            "text": "估价 EUR 1,500–2,000"
+          },
+          "url": "https://www.invaluable.com/catalog/eab46yi3pe",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "23",
+          "title": "康熙五彩执壶（银器式）",
+          "keywords": "清康熙",
+          "period": "清康熙",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 2000,
+            "high": 3000,
+            "text": "估价 EUR 2,000–3,000"
+          },
+          "url": "https://www.invaluable.com/catalog/eab46yi3pe",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "millon-18",
+      "houseId": "millon",
+      "status": "upcoming",
+      "title": "Arts d'Asie – Extrême-Orient",
+      "whenShanghai": "2026-12-10 17:00",
+      "whenLocal": "2026-12-10 10:00 CET（专场页：jeu 10 déc 10H00 PARIS Salle Millon Drouot）",
+      "city": "巴黎 Salle Millon Drouot（3 rue Rossini）",
+      "summary": "亚洲艺术场：青铜、瓷器、玉、珊瑚、绘画与家具等，含 Colonel Marcel Klepper（1882–1944）旧藏",
+      "period": "",
+      "lotSpan": "逐件估价未完整抓到",
+      "url": "https://www.millon.com/catalogue/vente4539-arts-dasie",
+      "houseUrl": "https://www.millon.com/en/our-specialities/asian-art",
+      "note": "2026-12-01 复核：专场页可见 “jeu 10 déc 10H00”，时刻未变；页内仍出现 vente 4157 编号，与 URL vente4539 不一致。逐件估价今日仍未完整抓到。价格如有则以官网估价为准，不编造。",
+      "price": {
+        "kind": "unverified",
+        "text": "专场页未见起拍价/完整逐件估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/millon-18/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "bonhams-19",
+      "houseId": "bonhams",
+      "status": "upcoming",
+      "title": "Asian Art",
+      "whenShanghai": "2026-12-10 21:00",
+      "whenLocal": "2026-12-10 14:00 CET（start 2026-12-10T13:00:00+00:00，timezone CET）",
+      "city": "巴黎 Avenue Hoche",
+      "summary": "巴黎亚洲艺术现场场，含宋元陶瓷、明清瓷器及玉、纺织等",
+      "period": "宋–清及亚洲其他",
+      "lotSpan": "共99件（官网 lots available / 列表已核，拍品号 101–199，与11/29一致）",
+      "url": "https://www.bonhams.com/auction/31819/asian-art/",
+      "houseUrl": "https://www.bonhams.com/department/ORI-CHI/chinese-ceramics-and-works-of-art/",
+      "note": "2026-12-01 复核：仍为 99 件（拍品号 101–199），估价区间仍约 EUR 600–70,000；Lot 110/161/176/177/180/182 估价未变。开拍仍为 2026-12-10T13:00:00+00:00 CET（14:00 CET / 上海 21:00），地点巴黎 Avenue Hoche。价格均为公开估价非起拍价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 600,
+        "high": 70000,
+        "text": "场次估价跨度约 EUR 600–70,000；例：乾隆炉钧釉瓶（Lot 176）EUR 10,000–15,000；重要磁州窑瓶（Lot 110）EUR 20,000–30,000（估价，今日逐件复核无变更）"
+      },
+      "cover": "images/2026-12-01/bonhams-19/cover.jpg",
+      "lots": [
+        {
+          "lot": "176",
+          "title": "炉钧釉弦纹长颈瓶（乾隆款）",
+          "keywords": "清乾隆",
+          "period": "清乾隆",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 10000,
+            "high": 15000,
+            "text": "估价 EUR 10,000–15,000"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/176/vase-bouteille-en-porcelaine-a-glacure-oeufs-de-rouge-gorge-marque-et-epoque-qianlong-1736-1795/",
+          "image": "images/2026-12-01/bonhams-19/lot-176.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "177",
+          "title": "粉彩九桃大瓶",
+          "keywords": "晚清/民国",
+          "period": "晚清/民国",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 5000,
+            "high": 8000,
+            "text": "估价 EUR 5,000–8,000"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/177/grand-vase-en-porcelaine-de-la-famille-rose-fin-de-la-dynastie-qing-1644-1911-periode-republique/",
+          "image": "images/2026-12-01/bonhams-19/lot-177.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "180",
+          "title": "青花莲花八吉祥大盘",
+          "keywords": "晚清/民国",
+          "period": "晚清/民国",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 8000,
+            "high": 12000,
+            "text": "估价 EUR 8,000–12,000"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/180/tres-grand-plat-en-porcelaine-bleu-blanc-fin-de-la-dynastie-qing-1644-1911-periode-republique/",
+          "image": "images/2026-12-01/bonhams-19/lot-180.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "182",
+          "title": "德化白釉蒜头瓶",
+          "keywords": "清十八世纪",
+          "period": "清十八世纪",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 1500,
+            "high": 2500,
+            "text": "估价 EUR 1,500–2,500"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/182/vase-bouteille-en-porcelaine-blanc-de-chine-dynastie-qing-xviiie-siecle/",
+          "image": "images/2026-12-01/bonhams-19/lot-182.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "110",
+          "title": "重要磁州窑瓶",
+          "keywords": "北宋",
+          "period": "北宋",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 20000,
+            "high": 30000,
+            "text": "估价 EUR 20,000–30,000"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/110/important-et-rare-vase-en-gres-cizhou-dynastie-des-song-du-nord-960-1126/",
+          "image": "images/2026-12-01/bonhams-19/lot-110.jpg",
+          "imageNote": ""
+        },
+        {
+          "lot": "161",
+          "title": "珊瑚红地留白花卉纹碗一对（道光款）",
+          "keywords": "清道光",
+          "period": "清道光",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 12000,
+            "high": 15000,
+            "text": "估价 EUR 12,000–15,000"
+          },
+          "url": "https://www.bonhams.com/auction/31819/lot/161/rare-paire-de-bols-en-porcelaine-a-decor-en-reserve-sur-fond-corail-marques-et-epoque-daoguang-1821-1850-4/",
+          "image": "images/2026-12-01/bonhams-19/lot-161.jpg",
+          "imageNote": ""
+        }
+      ]
+    },
+    {
+      "id": "sothebys-20",
+      "houseId": "sothebys",
+      "status": "upcoming",
+      "title": "Treasures | Paris（含中国瓷器）",
+      "whenShanghai": "2026-12-10 23:00",
+      "whenLocal": "2026-12-10 16:00 CET（goesLive 2026-12-10T15:00Z；Europe/Paris）",
+      "city": "巴黎",
+      "summary": "乾隆粉彩瓷瓶一对（镀金青铜座，座传 Benjamin Vulliamy）",
+      "period": "清乾隆（1736–1795）瓷；座稍后装配",
+      "lotSpan": "全场41件（与11/29一致，仍缺 Lot 127）；确认含中国瓷：Lot 128",
+      "url": "https://www.sothebys.com/en/buy/auction/2026/treasures-paris-pf2692",
+      "houseUrl": "https://www.sothebys.com/en/departments/chinese-works-of-art",
+      "note": "2026-12-01 GraphQL 复核：state 仍为 Published，41 件，仍缺 Lot 127；Lot 128 估价仍 EUR 60,000–100,000。goesLive 2026-12-10T15:00Z = 16:00 CET = 上海 23:00 未变。价格为估价非起拍价。此为 Treasures 综合场，不是纯瓷器专场。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 60000,
+        "high": 100000,
+        "text": "Lot 128 估价 EUR 60,000–100,000（今日复核无变更）"
+      },
+      "cover": "images/2026-12-01/sothebys-20/lot-128.jpg",
+      "lots": [
+        {
+          "lot": "128",
+          "title": "Paire de vases en porcelaine de Chine « famille rose » et bronze doré / 乾隆粉彩瓷瓶一对（镀金青铜座，座传 Vulliamy）",
+          "keywords": "清乾隆（1736–1795）瓷",
+          "period": "清乾隆（1736–1795）瓷",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 60000,
+            "high": 100000,
+            "text": "估价 EUR 60,000–100,000"
+          },
+          "url": "https://www.sothebys.com/en/buy/auction/2026/treasures-paris-pf2692/paire-de-vases-en-porcelaine-de-chine-famille-rose",
+          "image": "images/2026-12-01/sothebys-20/lot-128.jpg",
+          "imageNote": ""
+        }
+      ]
+    },
+    {
+      "id": "lempertz-21",
+      "houseId": "lempertz",
+      "status": "upcoming",
+      "title": "Asian Arts（Auction 1305）— China 专场段",
+      "whenShanghai": "2026-12-11 18:00",
+      "whenLocal": "2026-12-11 11:00 CET（部门页：Friday 11 December 2026 | 11 am Cologne）",
+      "city": "科隆",
+      "summary": "亚洲艺术现场场之中国段，含元龙泉青釉大盆、晚清珊瑚红描金瓶等",
+      "period": "元–清等",
+      "lotSpan": "全场 Lot 200–631；中国段 Lot 345–436（部门页已核）",
+      "url": "https://www.lempertz.com/en/catalogues/lot/1305-2/395-a-rare-and-large-celadon-basin-longquan-yuan-dynasty-1279-1368.html",
+      "houseUrl": "https://www.lempertz.com/en/asian-art.html",
+      "note": "2026-12-01 复核：部门页仍为 Friday 11 December 2026 | 11 am，中国段 Lot 345–436。Lot 395 估价仍 4.000–6.000 €，Lot 422 估价仍 6.000–8.000 €。价格为估价非起拍价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 4000,
+        "high": 6000,
+        "text": "例：Lot 395 元龙泉青釉大盆 EUR 4,000–6,000；Lot 422 晚清珊瑚红描金瓶一对 EUR 6,000–8,000（估价，今日官方拍品页复核无变更）"
+      },
+      "cover": null,
+      "lots": [
+        {
+          "lot": "395",
+          "title": "A rare and large celadon basin, Longquan / 元龙泉青釉大盆（径35.8 cm）",
+          "keywords": "元龙泉",
+          "period": "元龙泉",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 4000,
+            "high": 6000,
+            "text": "估价 EUR 4,000–6,000"
+          },
+          "url": "https://www.lempertz.com/en/catalogues/lot/1305-2/395-a-rare-and-large-celadon-basin-longquan-yuan-dynasty-1279-1368.html",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "422",
+          "title": "A pair of gilt-decorated coral-ground vases / 晚清珊瑚红描金瓶一对（寄托乾隆款）",
+          "keywords": "晚清十九世纪",
+          "period": "晚清十九世纪",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 6000,
+            "high": 8000,
+            "text": "估价 EUR 6,000–8,000"
+          },
+          "url": "https://www.lempertz.com/en/catalogues/lot/1305-2/422-a-pair-of-gilt-decorated-coral-ground-vases-late-qing-dynasty-1644-1912-19th-century.html",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "thierry-de-maigret-22",
+      "houseId": "thierry-de-maigret",
+      "status": "upcoming",
+      "title": "Arts asiatiques et céramiques européennes",
+      "whenShanghai": "2026-12-11 20:30（亚洲/陶瓷段）；当日另有 18:00 的第一场段",
+      "whenLocal": "2026-12-11：11h CET（lots 1–60，非洲/前哥伦布/考古等）及 13h30 CET（lots 61–421，含欧洲陶瓷与亚洲艺术）；Drouot Salle 1",
+      "city": "巴黎 Drouot Salle 1",
+      "summary": "非洲、前哥伦布、考古、欧洲陶瓷与亚洲艺术混合场",
+      "period": "",
+      "lotSpan": "官方说明全场至 Lot 421；亚洲/陶瓷专家段约自 13:30 CET 场段（lots 61–421）起。专场页列表今日显示「Lots 1 à 50 sur 428」，与标题 421 略有出入，以官方分段说明为准",
+      "url": "https://www.thierrydemaigret.com/catalogue/182288-arts-asiatiques-et-ceramiques-europeennes",
+      "houseUrl": "https://www.thierrydemaigret.com/",
+      "note": "2026-12-01 复核：官方仍写 11 décembre 2026 於 11h（lots 1 à 60）及 13h30（lots 61 à 421）。列表页今日仍出现 “Lots 1 à 50 sur 428”，与标题 421 略有出入，未改写官方分段。混合场，不是独立中国瓷器专场。",
+      "price": {
+        "kind": "unverified",
+        "text": "专场页未见完整逐件估价/起拍价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "liveauctioneers-23",
+      "houseId": "liveauctioneers",
+      "status": "upcoming",
+      "title": "Legacy of the Orient: Fine Chinese Antiques",
+      "whenShanghai": "2026-12-11（美国加州；具体钟点今日未能从目录页核到）",
+      "whenLocal": "Dec 11, 2026（CA, USA；钟点以平台为准，本次目录页未完整打开）",
+      "city": "加州 / 线上（经 LiveAuctioneers）",
+      "summary": "中国古董场；检索摘要称含较高估价青花、粉彩、青瓷等，但未打开目录，不能逐件确认",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开，拍品号未核",
+      "url": "https://www.liveauctioneers.com/catalog/440015_legacy-of-the-orient-fine-chinese-antiques/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，平台公开目录标题日期与11/29一致（Dec 11, 2026）。中小行，品质需自辨。今日未能复核目录本身。",
+      "price": {
+        "kind": "unverified",
+        "text": "目录页未完整打开，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/liveauctioneers-23/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "beaussant-lef-vre-associ-s-24",
+      "houseId": "beaussant-lef-vre-associ-s",
+      "status": "upcoming",
+      "title": "Succession Catherine Laudenbach II（含重要亚洲艺术收藏）",
+      "whenShanghai": "2026-12-11 21:00",
+      "whenLocal": "2026-12-11 14:00 CET（官方图录 PDF 封面/扉页：Le vendredi 11 décembre 2026 à 14 h；Drouot 拍品页 December 11 | 02:00 PM；专场页标题亦为 14:00。页内一段说明仍写 13H30，与图录不符，以 PDF/Drouot 为准）",
+      "city": "巴黎 Drouot Salles 5-6",
+      "summary": "遗产第二场：书画家具及重要亚洲艺术，含雍正黄地青花海棠式抱月瓶等",
+      "period": "明万历 / 清雍正 / 乾隆等",
+      "lotSpan": "图录 nos 440–654（PDF）；瓷器亮点含 Lot 475、482、483、489",
+      "url": "https://www.beaussantlefevre.com/vente/182481",
+      "houseUrl": "https://www.beaussantlefevre.com/",
+      "note": "2026-12-01 复核：专场页仍可见 14:00 与页内 13H30 字样；Drouot Lot 483 拍品页今日仍可打开，写 Estimation €800,000 - 1,000,000，Friday, December 11 / December 11 | 02:00 PM，与此前官方 PDF（14 h；800 000 / 1 000 000 €）一致。表中开拍时刻仍以官方 PDF 14:00 CET 为准。价格为估价非起拍价。此为遗产综合场，不是纯瓷器专场。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 800000,
+        "high": 1000000,
+        "text": "Lot 483 估价 EUR 800,000–1,000,000；Lot 475 万历百鹿罐 EUR 8,000–10,000；Lot 482 雍正粉红釉碗 EUR 8,000–12,000；Lot 489 乾隆窑变蒜头瓶 EUR 6,000–8,000（均为估价，今日官方 PDF 复核）"
+      },
+      "cover": null,
+      "lots": [
+        {
+          "lot": "483",
+          "title": "雍正黄地青花海棠式抱月瓶（高48.2 cm，六字篆书款）",
+          "keywords": "清雍正",
+          "period": "清雍正",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 800000,
+            "high": 1000000,
+            "text": "估价 EUR 800,000–1,000,000"
+          },
+          "url": "https://drouot.com/en/l/36067875-china-yongzheng-period-1723-1735-large-four-lobed-gourd",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "482",
+          "title": "雍正粉红釉碗（六字楷书款，口径12 cm）",
+          "keywords": "清雍正",
+          "period": "清雍正",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 8000,
+            "high": 12000,
+            "text": "估价 EUR 8,000–12,000"
+          },
+          "url": "https://cdn.drouot.com/d/catalogue?path=92/182481/782-Complet_BL_11_12_2026.pdf",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        },
+        {
+          "lot": "475",
+          "title": "万历青花百鹿大罐（高70.5 cm）",
+          "keywords": "明万历",
+          "period": "明万历",
+          "price": {
+            "kind": "estimate",
+            "currency": "EUR",
+            "low": 8000,
+            "high": 10000,
+            "text": "估价 EUR 8,000–10,000"
+          },
+          "url": "https://cdn.drouot.com/d/catalogue?path=92/182481/782-Complet_BL_11_12_2026.pdf",
+          "image": null,
+          "imageNote": "这次没有取到这件的图片"
+        }
+      ]
+    },
+    {
+      "id": "zacke-25",
+      "houseId": "zacke",
+      "status": "upcoming",
+      "title": "Fine Asian Art Holiday Sale",
+      "whenShanghai": "2026-12-15 18:00",
+      "whenLocal": "2026-12-15 11:00 CET Vienna（沿用 11/26 经 Invaluable/LiveAuctioneers 已核时刻；2026-11-29 官网与 LA 目录均未能完整打开）",
+      "city": "维也纳 / 线上",
+      "summary": "亚洲艺术节日场，含瓷器（非整场瓷器）",
+      "period": "",
+      "lotSpan": "11/26 经第三方见约 516 件；2026-11-30 仍未能逐件复核",
+      "url": "https://www.liveauctioneers.com/catalog/439219_fine-asian-art-holiday-sale/",
+      "houseUrl": "https://www.zacke.at/cn/",
+      "note": "2026-12-01：官网仍 403；LiveAuctioneers 目录页仍被拦（约 1 KB 挑战页）。时刻仍沿用 11/26 已核第三方目录（12/15 11:00 CET / 上海 18:00），今日未能复核目录本身，不能当作已核验件数或估价。",
+      "price": {
+        "kind": "estimate",
+        "currency": "EUR",
+        "low": 150,
+        "high": 5000,
+        "text": "11/26 示例估价跨度约 EUR 150–5,000+（非整场瓷器范围；今日仍未复核）"
+      },
+      "cover": "images/2026-12-01/zacke-25/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "mainichi-26",
+      "houseId": "mainichi",
+      "status": "upcoming",
+      "title": "Sale 871: Asian Antiques（预期含中国古瓷）",
+      "whenShanghai": "2026-12-18 12:00 起（第一日）；2026-12-19 10:00 起（第二日）",
+      "whenLocal": "Day 1 2026-12-18 13:00 JST；Day 2 2026-12-19 11:00 JST；预展 12/17–18 10:00–18:00 JST；书面投函截止 Day1 12/17 18:00 JST、Day2 12/18 18:00 JST",
+      "city": "东京 Mainichi Auction House",
+      "summary": "东京亚洲古董场，常出现中国古瓷",
+      "period": "",
+      "lotSpan": "图录尚未公布（英/日日程页 Sale 871 仍无 Highlights / Browse all lots；同页 Sale 869/870 已有；专场猜测 URL 今日 404）",
+      "url": "https://www.my-auction.co.jp/en/schedule/index",
+      "houseUrl": "https://www.my-auction.co.jp/en/schedule/index",
+      "note": "2026-12-01 复核：官方英日日程仍为 Sale 871 ASIAN ANTIQUES，Day 1 December 18, 2026 13:00 JST，Day 2 December 19, 2026 11:00 JST。猜测专场 URL 今日仍 404。图录仍未上线，未见起拍价/估价。Sale 869/870 非古美术瓷器专场，未列入。",
+      "price": {
+        "kind": "unverified",
+        "text": "图录尚未公布，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/mainichi-26/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "liveauctioneers-27",
+      "houseId": "liveauctioneers",
+      "status": "upcoming",
+      "title": "Imperial Elegance: Fine Chinese Art",
+      "whenShanghai": "2026-12-20（美国加州；具体钟点今日未能从目录页核到）",
+      "whenLocal": "Dec 20, 2026（CA, USA；钟点以平台为准，本次目录页未完整打开）",
+      "city": "加州 / 线上（经 LiveAuctioneers）",
+      "summary": "中国工艺场（平台目录标题）",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开，拍品号未核",
+      "url": "https://www.liveauctioneers.com/catalog/439609_imperial-elegance-fine-chinese-art/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：LA 目录页仍约 1 KB 挑战页，日期与11/29一致（平台公开目录标题 Dec 20, 2026）。中小行，品质需自辨。今日未能复核目录本身。",
+      "price": {
+        "kind": "unverified",
+        "text": "目录页未完整打开，未见起拍价/估价",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/liveauctioneers-27/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "liveauctioneers-28",
+      "houseId": "liveauctioneers",
+      "status": "ended",
+      "title": "Chinese Antiques: Porcelain & Jade",
+      "whenShanghai": "2026-11-27（已结束；具体钟点仍未核到）",
+      "whenLocal": "Nov 27, 2026（平台目录标题；今日已过，具体开拍钟点仍未从目录页核到）",
+      "city": "经 LiveAuctioneers（平台标 AA）",
+      "summary": "中国古董：瓷器与玉器专场（平台目录标题）",
+      "period": "",
+      "lotSpan": "目录页今日未完整打开",
+      "url": "https://www.liveauctioneers.com/catalog/439339_chinese-antiques-porcelain-and-jade/",
+      "houseUrl": "https://www.liveauctioneers.com/",
+      "note": "2026-12-01 复核：仍标刚结束（平台公开目录 Auction on Nov 27, 2026）。LA 目录页仍被拦，成交结果未核。中小行，品质需自辨。今日未能复核目录本身。",
+      "price": {
+        "kind": "unknown",
+        "text": "已结束；目录页未完整打开，未见成交/估价数字",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/liveauctioneers-28/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "woolley-29",
+      "houseId": "woolley",
+      "status": "ended",
+      "title": "Fine Asian Art / Asian Art II 等（11月亚洲周）",
+      "whenShanghai": "2026-11-10～11（已结束）",
+      "whenLocal": "10–11 Nov 2026 | Salisbury",
+      "city": "索尔兹伯里",
+      "summary": "英国亚洲周中国及亚洲工艺专场",
+      "period": "",
+      "lotSpan": "",
+      "url": "https://www.woolleyandwallis.co.uk/departments/asian-art/",
+      "houseUrl": "https://www.woolleyandwallis.co.uk/departments/asian-art/",
+      "note": "2026-12-01：部门页与拍卖历可开，页内仍见 24th November 2026 亚洲场已过；近4周内仍未见新的中国瓷器专场（12 月为其他门类，非中国瓷）。仍列刚结束。",
+      "price": {
+        "kind": "estimate",
+        "currency": "GBP",
+        "low": 40000,
+        "high": 60000,
+        "text": "例：道光粉彩盖罐一对估价曾约 GBP 40,000–60,000（预展信息，非本次新核）"
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "dreweatts-30",
+      "houseId": "dreweatts",
+      "status": "ended",
+      "title": "Chinese Ceramics and Works of Art（含日印伊）",
+      "whenShanghai": "2026-11-11～12（已结束）",
+      "whenLocal": "11–12 Nov 2026",
+      "city": "纽伯里",
+      "summary": "中国陶瓷与工艺（含日印伊）",
+      "period": "",
+      "lotSpan": "",
+      "url": "https://www.dreweatts.com/news-videos/auction-results-chinese-ceramics-and-works-of-art-to-include-japanese-indian-and-islamic-art-14901-14902/",
+      "houseUrl": "https://dreweatts.com/departments/asian-art/",
+      "note": "2026-12-01：部门页与即将页可开；12/9 Objects of Distinction 等仍非中国瓷器专场。本场（11/11–12）仍列刚结束。",
+      "price": {
+        "kind": "unknown",
+        "text": "总成交约 GBP 1.48m（含溢价新闻口径，非本次新核）",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": "images/2026-12-01/dreweatts-30/cover.jpg",
+      "lots": []
+    },
+    {
+      "id": "sworders-31",
+      "houseId": "sworders",
+      "status": "ended",
+      "title": "Asian and Islamic Art",
+      "whenShanghai": "2026-11-11～12（已结束）",
+      "whenLocal": "11–12 Nov 2026 | Stansted Mountfitchet",
+      "city": "埃塞克斯",
+      "summary": "含汉–宋等中国陶瓷",
+      "period": "",
+      "lotSpan": "两日场",
+      "url": "https://www.sworder.co.uk/",
+      "houseUrl": "https://www.sworder.co.uk/",
+      "note": "2026-12-01：官网即将页仍 202/短页面。检索仍未见 12 月新的中国瓷器专场。本场仍列刚结束。",
+      "price": {
+        "kind": "unknown",
+        "text": "已结束",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "lyon-32",
+      "houseId": "lyon",
+      "status": "ended",
+      "title": "Fine Asian Works of Art",
+      "whenShanghai": "2026-11-06（已结束）",
+      "whenLocal": "6 Nov 2026 10:00 GMT | London",
+      "city": "伦敦",
+      "summary": "亚洲工艺专场",
+      "period": "",
+      "lotSpan": "Sale 926",
+      "url": "https://www.lyonandturnbull.com/auctions/asian-works-of-art-926",
+      "houseUrl": "https://www.lyonandturnbull.com/departments/asian-art",
+      "note": "2026-12-01：部门/拍卖历页仍 429。检索仍见 12/9 Islamic & Indian Art，非中国瓷器，未列入。本场仍列刚结束。今日未能打开官网正文。",
+      "price": {
+        "kind": "unknown",
+        "text": "已结束",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "chiswick-33",
+      "houseId": "chiswick",
+      "status": "ended",
+      "title": "Asian Art / Chinese Art",
+      "whenShanghai": "2026-11-04～05（已结束）",
+      "whenLocal": "4–5 Nov 2026 | London",
+      "city": "伦敦",
+      "summary": "含唐宋邢定青白龙泉等陶瓷",
+      "period": "唐–清",
+      "lotSpan": "Asian Art 一场约439件（第三方，非本次新核）",
+      "url": "https://www.chiswickauctions.co.uk/",
+      "houseUrl": "https://www.chiswickauctions.co.uk/",
+      "note": "2026-12-01 官网即将页仍 202/短页面。检索未见 12 月新的中国瓷器专场。本场仍列刚结束。",
+      "price": {
+        "kind": "unknown",
+        "text": "已结束",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    },
+    {
+      "id": "roseberys-34",
+      "houseId": "roseberys",
+      "status": "ended",
+      "title": "Chinese, Japanese & Southeast Asian Art Parts I–II",
+      "whenShanghai": "2026-11-03～04（已结束）",
+      "whenLocal": "3–4 Nov 2026 | London",
+      "city": "伦敦",
+      "summary": "中国、日本及东南亚艺术",
+      "period": "",
+      "lotSpan": "",
+      "url": "https://www.roseberys.co.uk/departments/chinese-japanese-south-asian-art",
+      "houseUrl": "https://www.roseberys.co.uk/departments/chinese-japanese-south-asian-art",
+      "note": "2026-12-01 复核：部门页可开，即将页 https://www.roseberys.co.uk/auctions/upcoming 今日 404。未见 12 月新瓷器专场。11/3–4 刚结束场距今约 28 天，仍附在四周回看窗口边缘。",
+      "price": {
+        "kind": "unknown",
+        "text": "已结束",
+        "currency": "",
+        "low": null,
+        "high": null
+      },
+      "cover": null,
+      "lots": []
+    }
+  ]
+}
